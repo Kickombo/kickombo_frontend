@@ -1,408 +1,113 @@
-# SoccerVerse Frontend Architecture & UX Guide
+# Kickombo Frontend Architecture
 
-## **Frontend Technology Stack Recommendation**
+_Rewritten 2026-10-25 to match the code. The previous version (Next 14, TanStack Query, Socket.io) is in git history._
 
-### **Core Framework: Next.js 14+ (App Router)**
-**Why Next.js:**
-- **Performance**: Built-in optimizations, server-side rendering, and static generation
-- **SEO**: Critical for content discovery and social sharing of Kicks
-- **Real-time**: Excellent WebSocket support for live match updates
-- **Mobile-first**: Responsive design out of the box
-- **Developer Experience**: TypeScript, hot reloading, excellent tooling
+Kickombo is "Twitter for sports", football first. This document describes how the frontend is built today and the UX it is aiming for. Rules every contributor follows are in [rules/0001_engineering_rules.md](rules/0001_engineering_rules.md); the backend contract is in `../backend/docs/`.
 
-### **UI Framework: Tailwind CSS + Headless UI**
-**Why this combination:**
-- **Rapid Development**: Utility-first CSS for quick iterations
-- **Consistency**: Design system that scales
-- **Accessibility**: Headless UI components are WCAG compliant
-- **Customization**: Easy to create soccer-specific design elements
-- **Performance**: Small bundle size, tree-shaking
+## Stack
 
-### **State Management: Zustand + React Query**
-**Why this stack:**
-- **Zustand**: Lightweight, simple global state for user auth, theme, etc.
-- **React Query**: Perfect for server state (matches, kicks, predictions)
-- **Real-time**: Excellent caching and background updates
-- **Optimistic Updates**: Great UX for predictions and kicks
+| Concern | Choice | Why / where |
+|---|---|---|
+| Framework | Next.js 15 (App Router), React 19 | `src/app/` |
+| Styling | Tailwind CSS 4, legacy JS config loaded with `@config` | `src/app/globals.css`, `tailwind.config.ts` (`soccer-*` colours) |
+| GraphQL + real time | Apollo Client 4 with `@apollo/client-integration-nextjs`, subscriptions over `graphql-ws` | `src/lib/graphql/`, [discovery 0002](discovery/0002_graphql_client_apollo.md) |
+| REST (auth, uploads, reports) | `ApiClient` class over `fetch` | `src/lib/api/` |
+| Client state | Zustand (auth session, persisted) | `src/stores/authStore.ts` |
+| Text and languages | next-intl 4, typed catalogues | `src/i18n/`, `src/messages/` |
+| Package manager | npm | |
 
-### **Real-time: Socket.io Client**
-**Why Socket.io:**
-- **Live Match Updates**: Real-time score changes, commentary
-- **Live Kicks**: New posts appear instantly
-- **Notifications**: Real-time engagement updates
-- **Match Threads**: Live discussions during games
+There is one cache for server data: Apollo's normalised cache. There's no TanStack Query and no Socket.io.
 
-## **Key UX Features for Top-Notch Experience**
-
-### **1. Mobile-First Design**
-```typescript
-// Responsive breakpoints optimized for soccer fans
-const breakpoints = {
-  mobile: '320px',
-  tablet: '768px', 
-  desktop: '1024px',
-  wide: '1440px'
-}
-```
-
-### **2. Soccer-Specific UI Components**
-
-#### **Match Cards**
-- Live score indicators
-- Countdown timers for upcoming matches
-- Team logos and colors
-- Quick prediction buttons
-
-#### **Kick Composer**
-- Rich text editor with soccer emojis
-- Media upload (images, videos, PDFs)
-- Hashtag suggestions (#EPL, #Messi, etc.)
-- Match linking dropdown
-
-#### **Tactical Analysis Tools**
-- Drag-and-drop formation builder
-- Interactive pitch for annotations
-- Video timestamp tagging
-- Heatmap overlays
-
-### **3. Feed Design (Twitter-like but Soccer-focused)**
-
-#### **Smart Feed Algorithm**
-```typescript
-interface FeedAlgorithm {
-  followedTeams: Team[]
-  followedUsers: User[]
-  predictionAccuracy: number
-  engagementHistory: Interaction[]
-  matchInterests: Match[]
-}
-```
-
-#### **Feed Tabs:**
-- **For You**: Personalized based on teams, users, interests
-- **Live Now**: Active matches and real-time updates
-- **Kicks**: Global timeline
-- **Explore**: Trending matches, players, formations
-
-### **4. Real-time Features**
-
-#### **Live Match Experience**
-- Real-time score updates
-- Live commentary feed
-- Instant prediction updates
-- Match thread discussions
-
-#### **Notification System**
-- Push notifications for match starts
-- Prediction result notifications
-- Engagement alerts (likes, rekicks, comments)
-
-### **5. Performance Optimizations**
-
-#### **Image Optimization**
-```typescript
-// Next.js Image component with soccer-specific optimizations
-<Image
-  src={teamLogo}
-  alt={teamName}
-  width={40}
-  height={40}
-  priority={isFavoriteTeam}
-  placeholder="blur"
-/>
-```
-
-#### **Lazy Loading**
-- Infinite scroll for kicks feed
-- Progressive loading for match data
-- Skeleton screens for better perceived performance
-
-### **6. Accessibility & Internationalization**
-
-#### **WCAG 2.1 Compliance**
-- High contrast mode for stadium viewing
-- Screen reader optimization
-- Keyboard navigation support
-
-#### **Multi-language Support**
-- English, Spanish, Portuguese, French
-- Soccer terminology localization
-- Date/time formatting per region
-
-## **Recommended Project Structure**
+## Project structure
 
 ```
-client/
-├── src/
-│   ├── app/                    # Next.js App Router
-│   │   ├── (auth)/            # Auth routes
-│   │   ├── (dashboard)/       # Main app routes
-│   │   ├── api/               # API routes
-│   │   └── globals.css        # Tailwind imports
-│   ├── components/
-│   │   ├── ui/                # Reusable UI components
-│   │   ├── soccer/            # Soccer-specific components
-│   │   │   ├── MatchCard.tsx
-│   │   │   ├── KickComposer.tsx
-│   │   │   ├── FormationBuilder.tsx
-│   │   │   └── PredictionWidget.tsx
-│   │   └── layout/            # Layout components
-│   ├── hooks/
-│   │   ├── useMatches.ts
-│   │   ├── useKicks.ts
-│   │   ├── usePredictions.ts
-│   │   └── useRealTime.ts
-│   ├── lib/
-│   │   ├── api.ts             # API client
-│   │   ├── socket.ts          # Socket.io client
-│   │   ├── utils.ts           # Utility functions
-│   │   └── constants.ts       # Soccer constants
-│   ├── stores/
-│   │   ├── authStore.ts       # Zustand auth store
-│   │   ├── uiStore.ts         # UI state
-│   │   └── themeStore.ts      # Theme preferences
-│   └── types/
-│       ├── soccer.ts          # Soccer-specific types
-│       └── api.ts             # API types
-├── public/
-│   ├── images/
-│   │   ├── teams/             # Team logos
-│   │   ├── formations/        # Formation templates
-│   │   └── icons/             # Custom icons
-│   └── sounds/                # Notification sounds
-└── package.json
+src/
+├── app/                      # Routes (App Router)
+│   ├── layout.tsx            # <html lang>, NextIntlClientProvider, Providers, metadata from the catalogue
+│   ├── page.tsx              # Landing page
+│   ├── (auth)/login, register
+│   └── (dashboard)/dashboard
+├── components/
+│   ├── providers.tsx         # ApolloNextAppProvider
+│   ├── auth/                 # AuthCard, FormField, FormError
+│   └── dashboard/            # DashboardHeader, ProfileCard, KickComposer, KickCard
+├── graphql/                  # Typed GraphQL documents (subscriptions/matchUpdated.ts)
+├── hooks/                    # useLiveMatch, useErrorMessage
+├── i18n/                     # Locale config, per-request config, typed AppConfig
+├── lib/
+│   ├── api/                  # ApiClient, ApiError, AuthApi, singletons
+│   ├── errors/               # AppError (code + params)
+│   └── graphql/              # endpoints, ApolloLinkFactory, makeClient
+├── messages/<locale>/        # UI text: common, metadata, home, auth, dashboard, errors
+├── mocks/                    # Placeholder content until the real feed exists
+├── stores/                   # Zustand stores
+└── types/                    # Shared domain types
 ```
 
-## **Key UX Principles for SoccerVerse**
+`(auth)` and `(dashboard)` are route groups, so the URLs are `/login`, `/register` and `/dashboard`.
 
-### **1. Instant Gratification**
-- Real-time updates without page refreshes
-- Optimistic UI updates for predictions
-- Instant feedback for user actions
+## Data layer
 
-### **2. Soccer Context Awareness**
-- Match schedules prominently displayed
-- Team colors and branding throughout
-- Soccer terminology and emojis
-- Match-based content organization
+**GraphQL (most features).** `ApolloLinkFactory` builds one link chain:
+- queries and mutations go over HTTP to `/api/graphql`
+- subscriptions go over WebSocket on the same path
 
-### **3. Social Engagement**
-- Easy sharing of kicks and predictions
-- Community features (spaces, discussions)
-- Credibility system visibility
-- Fan rivalry features
+Both carry `Authorization: Bearer <token>` from the auth store and the UI locale. During server rendering only the HTTP link exists. A typed document plus a hook is the pattern:
 
-### **4. Performance**
-- Sub-2-second page loads
-- Smooth animations (60fps)
-- Offline capability for basic features
-- Progressive Web App features
-
-### **5. Personalization**
-- Favorite teams prominently featured
-- Personalized feed algorithms
-- Customizable notifications
-- User preference learning
-
-## **Technical Implementation Details**
-
-### **Package.json Dependencies**
-```json
-{
-  "dependencies": {
-    "next": "^14.0.0",
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "typescript": "^5.0.0",
-    "tailwindcss": "^3.3.0",
-    "@headlessui/react": "^1.7.0",
-    "zustand": "^4.4.0",
-    "@tanstack/react-query": "^5.0.0",
-    "socket.io-client": "^4.7.0",
-    "framer-motion": "^10.16.0",
-    "react-hook-form": "^7.47.0",
-    "zod": "^3.22.0",
-    "date-fns": "^2.30.0",
-    "react-intersection-observer": "^9.5.0"
-  },
-  "devDependencies": {
-    "@types/node": "^20.0.0",
-    "@types/react": "^18.0.0",
-    "@types/react-dom": "^18.0.0",
-    "autoprefixer": "^10.4.0",
-    "postcss": "^8.4.0",
-    "eslint": "^8.0.0",
-    "eslint-config-next": "^14.0.0",
-    "prettier": "^3.0.0"
-  }
-}
+```ts
+const { match } = useLiveMatch(matchId) // MATCH_UPDATED subscription, cached as Match:<id>
 ```
 
-### **Tailwind Configuration**
-```javascript
-// tailwind.config.js
-module.exports = {
-  content: [
-    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
-  theme: {
-    extend: {
-      colors: {
-        soccer: {
-          green: '#22c55e',
-          red: '#ef4444',
-          yellow: '#eab308',
-          blue: '#3b82f6',
-        }
-      },
-      animation: {
-        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'bounce-slow': 'bounce 2s infinite',
-      }
-    },
-  },
-  plugins: [],
-}
-```
+**REST (auth, media upload, reports).** `apiClient` and `authApi` from `@/lib/api`. Every response has the backend's single shape (`success`, `code`, `message`, `data`). Failures throw `ApiError` with the backend `code`, and network failures throw `AppError('NETWORK')`.
 
-### **State Management Setup**
-```typescript
-// stores/authStore.ts
-import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+**Auth.** `authApi.login/register` returns `{ user, token }`, stored by `useAuthStore().login`. REST and GraphQL both read the token from the store, so there is one source.
 
-interface AuthState {
-  user: User | null
-  token: string | null
-  isAuthenticated: boolean
-  login: (user: User, token: string) => void
-  logout: () => void
-}
+## Text, languages and errors
 
-export const useAuthStore = create<AuthState>()(
-  persist(
-    (set) => ({
-      user: null,
-      token: null,
-      isAuthenticated: false,
-      login: (user, token) => set({ user, token, isAuthenticated: true }),
-      logout: () => set({ user: null, token: null, isAuthenticated: false }),
-    }),
-    {
-      name: 'auth-storage',
-    }
-  )
-)
-```
+All UI text lives in `src/messages/<locale>/*.json`; there are no hard-coded strings in components, and `npm run lint` fails on them.
+- **Typed keys:** `useTranslations('auth')` then `t('login.title')`. Keys are type-checked against the English catalogue.
+- **Choosing the locale:** the `NEXT_LOCALE` cookie if set, else the browser's `Accept-Language`, else English. Only `en` exists; a new language is a new folder with the same files, plus an entry in `src/i18n/config.ts`.
+- **Errors:** throw or receive a code, never text.
+  - `useErrorMessage()(error)` turns any error into a message: the code's entry in `messages/<locale>/errors.json`, else the backend's message, else a generic one.
+  - Backend codes are listed in `../backend/docs/frontend_guide/0002_error_codes_and_responses.md`.
+  - Client-side checks use their own codes: `new AppError('PASSWORD_TOO_SHORT', { min: 6 })`.
+- **Placeholder content:** sample kicks are data, not UI text, so they live in `src/mocks/`. They go away when the feed is built.
 
-### **API Client Setup**
-```typescript
-// lib/api.ts
-import { QueryClient } from '@tanstack/react-query'
+Reading the locale from the request makes pages render on demand rather than statically. That's the cost of following the browser's language. Locale-prefixed URLs (`/fr/...`) can make them static later, if SEO needs it.
 
-export const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 1000 * 60 * 5, // 5 minutes
-      cacheTime: 1000 * 60 * 30, // 30 minutes
-      retry: 3,
-      refetchOnWindowFocus: false,
-    },
-  },
-})
+## Real time
 
-export const apiClient = {
-  baseURL: process.env.NEXT_PUBLIC_API_URL,
-  headers: {
-    'Content-Type': 'application/json',
-  },
-}
-```
+GraphQL subscriptions (`graphql-ws`) are the only real-time channel. Usage and close codes: `../backend/docs/frontend_guide/0001_realtime_subscriptions.md`. A `4403` close means the token is missing or invalid: sign in again. Token refresh comes with the backend refresh endpoint.
 
-### **Real-time Setup**
-```typescript
-// lib/socket.ts
-import { io, Socket } from 'socket.io-client'
+## UX direction
 
-class SocketService {
-  private socket: Socket | null = null
+The UI concept (mobile home, Match Hub, profile, web home) is at https://claude.ai/artifact/AMRwuk8LiPuMRsFkRJrpt4. Principles carried over from the original plan:
 
-  connect(token: string) {
-    this.socket = io(process.env.NEXT_PUBLIC_SOCKET_URL!, {
-      auth: { token },
-      transports: ['websocket'],
-    })
+- **Mobile-first**, Twitter-style feed. Tabs: For you, Following, Live.
+- **Live match experience:**
+  - live score strip
+  - Match Hub with scoreboard, community prediction split and live thread
+  - updates arrive without a reload
+- **Prediction cards** with the community split and a lock at kick-off. Credibility, accuracy and rank show on profiles.
+- **Analysis:** the MVP formation board (preset shapes, draggable labelled players). It grows into the full analysis tool (see `../backend/docs/mvp-implementation-guide.md`).
+- **Instant feedback:** optimistic updates for reactions and predictions, and skeleton screens instead of spinners.
+- **Accessible:** real buttons, links and inputs, labelled icon buttons, and colour contrast of at least 4.5:1.
 
-    this.socket.on('connect', () => {
-      console.log('Connected to Socket.io')
-    })
+## Performance targets
 
-    this.socket.on('disconnect', () => {
-      console.log('Disconnected from Socket.io')
-    })
-  }
+| Metric | Target |
+|---|---|
+| Largest Contentful Paint | < 2.5 s on mid-range mobile |
+| Cumulative Layout Shift | < 0.1 |
+| Interaction to Next Paint | < 200 ms |
+| First-load JavaScript per route | < 200 KB (about 115–120 KB today) |
 
-  disconnect() {
-    if (this.socket) {
-      this.socket.disconnect()
-      this.socket = null
-    }
-  }
+The whole message catalogue is sent to the browser today. When it grows, pass only the namespaces each page needs to `NextIntlClientProvider`.
 
-  subscribeToMatch(matchId: string, callback: (data: any) => void) {
-    if (this.socket) {
-      this.socket.emit('join-match', matchId)
-      this.socket.on(`match-update-${matchId}`, callback)
-    }
-  }
-}
+## Not built yet
 
-export const socketService = new SocketService()
-```
-
-## **Performance Benchmarks**
-
-### **Target Metrics**
-- **First Contentful Paint**: < 1.5s
-- **Largest Contentful Paint**: < 2.5s
-- **Cumulative Layout Shift**: < 0.1
-- **First Input Delay**: < 100ms
-- **Time to Interactive**: < 3.5s
-
-### **Bundle Size Targets**
-- **Initial Bundle**: < 200KB
-- **Total Bundle**: < 500KB
-- **Lazy Loaded Components**: < 50KB each
-
-## **Testing Strategy**
-
-### **Unit Tests**
-- Component testing with React Testing Library
-- Hook testing with custom test utilities
-- State management testing
-
-### **Integration Tests**
-- API integration testing
-- Real-time feature testing
-- Authentication flow testing
-
-### **E2E Tests**
-- Critical user journeys
-- Cross-browser compatibility
-- Mobile responsiveness
-
-## **Deployment Strategy**
-
-### **Staging Environment**
-- Vercel preview deployments
-- Feature branch testing
-- Performance monitoring
-
-### **Production Environment**
-- Vercel production deployment
-- CDN optimization
-- Real-time monitoring with Sentry
-
-This architecture will deliver a **world-class UX** that feels native to soccer fans while maintaining the social media engagement that makes platforms like Twitter successful. The combination of real-time features, soccer-specific tools, and mobile-first design will create an addictive experience for soccer enthusiasts. 
+- Real feeds, the kick composer, the Match Hub screens and the formation board
+- Token refresh and reconnect on `4403`
+- Types generated from the backend schema (GraphQL Code Generator), replacing the hand-written ones
+- Tests: React Testing Library for components and hooks, Playwright for the main journeys (sign up, post, predict, live match)
+- Deployment and monitoring
