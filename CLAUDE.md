@@ -16,8 +16,11 @@ Twitter for sports (football first). Next.js 15 (App Router), React 19, Tailwind
 
 ## Commands
 
-- `npm run dev`: dev server at http://localhost:3000 (backend expected at http://localhost:5500)
-- `npm run build`, `npm run lint` (includes the no-hard-coded-text rule)
+- First time: check the build configs (README step 1), `npm install`, `cp .env.example .env.local`, start the backend, `npm run dev`
+- After every pull: `npm install` if `package.json` changed
+- Before pushing: `npm run typecheck && npm run lint && npm run build`
+
+Dev server at http://localhost:3000; backend expected at http://localhost:5500. Details: README.md.
 
 ## PACE
 

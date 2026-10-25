@@ -1,30 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kickombo Frontend
 
-## Getting Started
+Twitter for sports. Next.js 15 (App Router), React 19, Tailwind CSS 4, Apollo Client 4, next-intl. Uses **npm**.
 
-First, run the development server:
+Read [CLAUDE.md](CLAUDE.md) and [docs/rules/](docs/rules) before contributing. How it's built: [docs/frontend-architecture.md](docs/frontend-architecture.md).
+
+## First time
+
+1. **Check the build configs before the first build.** `postcss.config.mjs`, `tailwind.config.ts` and `next.config.ts` run as code on every `npm run dev` and `npm run build`, and this repo once carried a hidden payload in one of them (see [docs/discovery/0003](docs/discovery/0003_security_incident_postcss_payload.md)). This command must print nothing:
+   ```bash
+   awk 'length($0) > 400 { print FILENAME ": line " FNR " is suspiciously long" }' postcss.config.mjs tailwind.config.ts next.config.ts
+   ```
+2. `npm install`
+3. `cp .env.example .env.local`. The defaults point at a backend on `http://localhost:5500`.
+4. **Start the backend** (see `../backend/README.md`). Pages render without it, but signing in, the feed and live updates need it.
+5. `npm run dev`, then open http://localhost:3000.
+
+Sign in with a seeded backend user, for example `adapredicts@kickombo.com` / `user123` (all of them are in `../backend/src/prisma/seed/UserSeeder.ts`).
+
+## After every pull
 
 ```bash
-npm run dev
+npm install    # if package.json changed
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+If the backend changed too, run `npm run db:update` there (see `../backend/README.md`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Before pushing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run typecheck && npm run lint && npm run build
+```
 
-## Learn More
+`npm run lint` includes the rule against hard-coded UI text: put text in `src/messages/<locale>/` and use `useTranslations()`.
 
-To learn more about Next.js, take a look at the following resources:
+## Commands
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server at http://localhost:3000 |
+| `npm run typecheck` | TypeScript check, including translation keys |
+| `npm run lint` | ESLint, including the no-hard-coded-text rule |
+| `npm run build` / `npm start` | Production build / serve it |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Environment
 
-## Deploy on Vercel
+| Variable | Default | Meaning |
+|---|---|---|
+| `NEXT_PUBLIC_API_URL` | `http://localhost:5500` | Backend base URL (REST under `/api`, GraphQL at `/api/graphql`) |
+| `NEXT_PUBLIC_WS_URL` | API URL with `ws://` + `/api/graphql` | GraphQL subscriptions (WebSocket) |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Both are shipped to the browser, so never put secrets in them.
