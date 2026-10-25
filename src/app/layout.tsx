@@ -1,30 +1,45 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
+import { NextIntlClientProvider } from 'next-intl'
+import { getLocale, getTranslations } from 'next-intl/server'
 import './globals.css'
 import { Providers } from '@/components/providers'
 
 const inter = Inter({ subsets: ['latin'] })
 
-export const metadata: Metadata = {
-  title: 'SoccerVerse - The Social Platform for Soccer Fans',
-  description: 'Share kicks, make predictions, and engage with soccer fans worldwide. The ultimate social media platform for soccer enthusiasts.',
-  keywords: 'soccer, football, social media, predictions, kicks, matches, teams',
-  authors: [{ name: 'SoccerVerse Team' }],
-  viewport: 'width=device-width, initial-scale=1',
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('metadata')
+  const brand = (await getTranslations('common'))('brand')
+
+  return {
+    title: t('title'),
+    description: t('description'),
+    keywords: t('keywords'),
+    authors: [{ name: brand }],
+  }
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
   themeColor: '#22c55e',
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const locale = await getLocale()
+
   return (
-    <html lang="en">
+    <html lang={locale}>
       <body className={inter.className}>
-        <Providers>
-          {children}
-        </Providers>
+        <NextIntlClientProvider>
+          <Providers>
+            {children}
+          </Providers>
+        </NextIntlClientProvider>
       </body>
     </html>
   )

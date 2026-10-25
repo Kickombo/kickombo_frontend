@@ -1,57 +1,46 @@
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
+
+const FEATURES = ['kicks', 'predictions', 'live'] as const
 
 export default function Home() {
+  const t = useTranslations('home')
+  const common = useTranslations('common')
+
   return (
     <main className="min-h-screen bg-gradient-to-br from-soccer-green to-soccer-blue">
       <div className="container mx-auto px-4 py-16">
         <div className="text-center">
           <h1 className="text-6xl font-bold text-white mb-6">
-            ⚽ SoccerVerse
+            {common('brandMark')}
           </h1>
           <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
-            The ultimate social platform for soccer fans. Share kicks, make predictions, 
-            and engage with the global soccer community.
+            {t('tagline')}
           </p>
-          
+
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link 
-              href="/auth/login"
+            <Link
+              href="/login"
               className="bg-white text-soccer-green px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
             >
-              Sign In
+              {common('signIn')}
             </Link>
-            <Link 
-              href="/auth/register"
+            <Link
+              href="/register"
               className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-soccer-green transition-colors"
             >
-              Join SoccerVerse
+              {common('join')}
             </Link>
           </div>
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 text-white">
-              <div className="text-3xl mb-4">📱</div>
-              <h3 className="text-xl font-semibold mb-2">Share Kicks</h3>
-              <p className="text-white/80">
-                Post your thoughts, analysis, and predictions about matches, players, and teams.
-              </p>
-            </div>
-            
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 text-white">
-              <div className="text-3xl mb-4">🎯</div>
-              <h3 className="text-xl font-semibold mb-2">Make Predictions</h3>
-              <p className="text-white/80">
-                Predict match outcomes and build your credibility score in the community.
-              </p>
-            </div>
-            
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 text-white">
-              <div className="text-3xl mb-4">⚽</div>
-              <h3 className="text-xl font-semibold mb-2">Live Updates</h3>
-              <p className="text-white/80">
-                Get real-time match updates and engage in live discussions during games.
-              </p>
-            </div>
+            {FEATURES.map((feature) => (
+              <div key={feature} className="bg-white/10 backdrop-blur-sm rounded-lg p-6 text-white">
+                <div className="text-3xl mb-4">{t(`features.${feature}.icon`)}</div>
+                <h3 className="text-xl font-semibold mb-2">{t(`features.${feature}.title`)}</h3>
+                <p className="text-white/80">{t(`features.${feature}.body`)}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

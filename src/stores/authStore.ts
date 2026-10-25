@@ -5,9 +5,11 @@ export interface User {
   id: string
   email: string
   username: string
+  display_name: string
   role: 'ADMIN' | 'VERIFIED' | 'REGULAR'
   is_verified: boolean
   credibility_score: number
+  prediction_points: number
   profile?: {
     bio?: string
     avatar_url?: string

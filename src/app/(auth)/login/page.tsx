@@ -2,18 +2,24 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
+import { AuthCard } from '@/components/auth/AuthCard'
+import { FormError } from '@/components/auth/FormError'
+import { FormField } from '@/components/auth/FormField'
+import { useErrorMessage } from '@/hooks/useErrorMessage'
+import { authApi } from '@/lib/api'
 import { useAuthStore } from '@/stores/authStore'
 
 export default function LoginPage() {
-  const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-  })
+  const t = useTranslations('auth')
+  const errorMessage = useErrorMessage()
+  const router = useRouter()
+  const login = useAuthStore((state) => state.login)
+
+  const [formData, setFormData] = useState({ email: '', password: '' })
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
-  
-  const login = useAuthStore((state) => state.login)
-  const setLoading = useAuthStore((state) => state.setLoading)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -21,103 +27,55 @@ export default function LoginPage() {
     setError('')
 
     try {
-      // TODO: Implement actual login API call
-      // For now, we'll simulate a login
-      console.log('Login attempt:', formData)
-      
-      // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 1000))
-      
-      // Mock successful login
-      const mockUser = {
-        id: '1',
-        email: formData.email,
-        username: 'soccerfan',
-        role: 'REGULAR' as const,
-        is_verified: true,
-        credibility_score: 0,
-      }
-      
-      login(mockUser, 'mock-token')
-      
-      // Redirect to dashboard
-      window.location.href = '/dashboard'
+      const { user, token } = await authApi.login(formData.email, formData.password)
+      login(user, token)
+      router.push('/dashboard')
     } catch (err) {
-      setError('Login failed. Please try again.')
+      setError(errorMessage(err))
     } finally {
       setIsLoading(false)
     }
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-soccer-green to-soccer-blue flex items-center justify-center p-4">
-      <div className="bg-white rounded-lg shadow-xl p-8 w-full max-w-md">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome Back</h1>
-          <p className="text-gray-600">Sign in to your SoccerVerse account</p>
-        </div>
+    <AuthCard title={t('login.title')} subtitle={t('login.subtitle')}>
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <FormError message={error} />
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {error && (
-            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
-              {error}
-            </div>
-          )}
+        <FormField
+          id="email"
+          type="email"
+          label={t('fields.email')}
+          placeholder={t('fields.emailPlaceholder')}
+          value={formData.email}
+          onChange={(email) => setFormData({ ...formData, email })}
+        />
+        <FormField
+          id="password"
+          type="password"
+          label={t('fields.password')}
+          placeholder={t('fields.passwordPlaceholder')}
+          value={formData.password}
+          onChange={(password) => setFormData({ ...formData, password })}
+        />
 
-          <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-              Email
-            </label>
-            <input
-              type="email"
-              id="email"
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="input-field"
-              placeholder="Enter your email"
-              required
-            />
-          </div>
+        <button
+          type="submit"
+          disabled={isLoading}
+          className="btn-primary w-full py-3 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {isLoading ? t('login.submitting') : t('login.submit')}
+        </button>
+      </form>
 
-          <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
-              Password
-            </label>
-            <input
-              type="password"
-              id="password"
-              value={formData.password}
-              onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-              className="input-field"
-              placeholder="Enter your password"
-              required
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="btn-primary w-full py-3 disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {isLoading ? 'Signing In...' : 'Sign In'}
-          </button>
-        </form>
-
-        <div className="mt-6 text-center">
-          <p className="text-gray-600">
-            Don't have an account?{' '}
-            <Link href="/auth/register" className="text-soccer-green hover:underline font-semibold">
-              Sign up
-            </Link>
-          </p>
-        </div>
-
-        <div className="mt-6 text-center">
-          <Link href="/" className="text-gray-500 hover:text-gray-700 text-sm">
-            ← Back to Home
+      <div className="mt-6 text-center">
+        <p className="text-gray-600">
+          {t('login.noAccount')}{' '}
+          <Link href="/register" className="text-soccer-green hover:underline font-semibold">
+            {t('login.signUp')}
           </Link>
-        </div>
+        </p>
       </div>
-    </div>
+    </AuthCard>
   )
-} 
+}

@@ -1,0 +1,27 @@
+{
+  "welcome": "Welcome, {name}!",
+  "profile": {
+    "title": "Your Profile",
+    "username": "Username",
+    "email": "Email",
+    "credibility": "Credibility Score",
+    "status": "Status",
+    "verified": "✓ Verified",
+    "pending": "Pending Verification"
+  },
+  "composer": {
+    "title": "Create a Kick",
+    "placeholder": "What's on your mind about the game?",
+    "addMedia": "📷 Add Media",
+    "addHashtags": "🏷️ Add Hashtags",
+    "post": "Post Kick"
+  },
+  "kick": {
+    "hoursAgo": "{count, plural, one {# hour ago} other {# hours ago}}",
+    "like": "👍 Like",
+    "rekick": "🔄 Rekick",
+    "comment": "💬 Comment",
+    "prediction": "Prediction: {pick}",
+    "confidence": "Confidence: {percent}%"
+  }
+}
