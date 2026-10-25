@@ -28,6 +28,7 @@ src/
 │   ├── (auth)/login, register
 │   └── (dashboard)/dashboard
 ├── components/
+│   ├── badges/               # VerifiedBadge, PremiumBadge, UserBadges
 │   ├── providers.tsx         # ApolloNextAppProvider
 │   ├── auth/                 # AuthCard, FormField, FormError
 │   └── dashboard/            # DashboardHeader, ProfileCard, KickComposer, KickCard
@@ -88,6 +89,7 @@ The UI concept (mobile home, Match Hub, profile, web home) is at https://claude.
   - live score strip
   - Match Hub with scoreboard, community prediction split and live thread
   - updates arrive without a reload
+- **Badges:** Verified (blue check, earned) and Premium (gold star, paid) are independent and must stay distinct in colour and shape. They're in `src/components/badges/`, and the rules are in `../backend/docs/frontend_guide/0003_roles_tiers_and_badges.md`.
 - **Prediction cards** with the community split and a lock at kick-off. Credibility, accuracy and rank show on profiles.
 - **Analysis:** the MVP formation board (preset shapes, draggable labelled players). It grows into the full analysis tool (see `../backend/docs/mvp-implementation-guide.md`).
 - **Instant feedback:** optimistic updates for reactions and predictions, and skeleton screens instead of spinners.
