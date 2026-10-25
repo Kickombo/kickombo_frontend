@@ -1,6 +1,6 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+/* Tailwind 4 reads the legacy JS config (soccer-* colours, animations) through @config */
+@config "../../tailwind.config.ts";
 
 @layer base {
   html {
