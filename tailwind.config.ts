@@ -14,7 +14,12 @@ const config: Config = {
           red: '#ef4444',
           yellow: '#eab308',
           blue: '#3b82f6',
-        }
+        },
+        // The two badges must stay clearly distinct: different hue AND shape
+        badge: {
+          verified: '#1D9BF0', // blue check: earned, granted by admins
+          premium: '#F5A524', // gold star: paid plan
+        },
       },
       animation: {
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',

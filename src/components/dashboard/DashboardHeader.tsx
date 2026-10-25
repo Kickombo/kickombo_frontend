@@ -2,9 +2,10 @@
 
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { useAuthStore } from '@/stores/authStore'
+import { UserBadges } from '@/components/badges/UserBadges'
+import { useAuthStore, type User } from '@/stores/authStore'
 
-export function DashboardHeader({ name }: { name: string }) {
+export function DashboardHeader({ user }: { user: User }) {
   const t = useTranslations()
   const logout = useAuthStore((state) => state.logout)
   const router = useRouter()
@@ -15,7 +16,10 @@ export function DashboardHeader({ name }: { name: string }) {
         <div className="flex justify-between items-center h-16">
           <h1 className="text-2xl font-bold text-soccer-green">{t('common.brandMark')}</h1>
           <div className="flex items-center space-x-4">
-            <span className="text-gray-700">{t('dashboard.welcome', { name })}</span>
+            <span className="text-gray-700 inline-flex items-center gap-1">
+              {t('dashboard.welcome', { name: user.display_name || user.username })}
+              <UserBadges user={user} />
+            </span>
             <button
               onClick={() => {
                 logout()

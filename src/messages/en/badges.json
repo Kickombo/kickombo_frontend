@@ -1,0 +1,11 @@
+{
+  "verified": "Verified {kind}",
+  "premium": "Premium member",
+  "kinds": {
+    "ANALYST": "analyst",
+    "JOURNALIST": "journalist",
+    "SCOUT": "scout",
+    "CLUB": "club",
+    "PLAYER": "player"
+  }
+}

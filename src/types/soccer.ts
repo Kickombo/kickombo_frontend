@@ -1,3 +1,5 @@
+import type { Membership } from './membership'
+
 export interface Team {
   id: string
   name: string
@@ -61,13 +63,11 @@ export interface Prediction {
   updated_at: string
 }
 
-export interface User {
+export interface User extends Membership {
   id: string
   email: string
   phone?: string
   username: string
-  role: 'ADMIN' | 'VERIFIED' | 'REGULAR'
-  is_verified: boolean
   credibility_score: number
   created_at: string
   updated_at: string

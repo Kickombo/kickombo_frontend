@@ -5,9 +5,9 @@
     "username": "Username",
     "email": "Email",
     "credibility": "Credibility Score",
-    "status": "Status",
-    "verified": "✓ Verified",
-    "pending": "Pending Verification"
+    "status": "Email",
+    "verified": "✓ Confirmed",
+    "pending": "Not confirmed yet"
   },
   "composer": {
     "title": "Create a Kick",

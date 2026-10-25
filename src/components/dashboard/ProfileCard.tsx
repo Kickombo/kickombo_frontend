@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl'
+import { UserBadges } from '@/components/badges/UserBadges'
 import type { User } from '@/stores/authStore'
 
 export function ProfileCard({ user }: { user: User }) {
@@ -11,7 +12,10 @@ export function ProfileCard({ user }: { user: User }) {
 
   return (
     <div className="card">
-      <h2 className="text-xl font-semibold mb-4">{t('title')}</h2>
+      <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
+        {t('title')}
+        <UserBadges user={user} />
+      </h2>
       <div className="space-y-4">
         {rows.map((row) => (
           <div key={row.label}>
@@ -26,7 +30,7 @@ export function ProfileCard({ user }: { user: User }) {
         <div>
           <p className="text-sm text-gray-600">{t('status')}</p>
           <p className="font-medium">
-            {user.is_verified ? (
+            {user.email_verified ? (
               <span className="text-soccer-green">{t('verified')}</span>
             ) : (
               <span className="text-soccer-yellow">{t('pending')}</span>

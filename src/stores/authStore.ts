@@ -1,13 +1,12 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import type { Membership } from '@/types/membership'
 
-export interface User {
+export interface User extends Membership {
   id: string
   email: string
   username: string
   display_name: string
-  role: 'ADMIN' | 'VERIFIED' | 'REGULAR'
-  is_verified: boolean
   credibility_score: number
   prediction_points: number
   profile?: {
