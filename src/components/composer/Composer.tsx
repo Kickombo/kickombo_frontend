@@ -7,6 +7,7 @@ import { Avatar } from '@/components/ui/Avatar'
 import { useAttachments } from '@/hooks/useAttachments'
 import { useErrorMessage } from '@/hooks/useErrorMessage'
 import { usePostKick } from '@/hooks/usePostKick'
+import { useMyProfile } from '@/hooks/useProfile'
 import { useAuthStore } from '@/stores/authStore'
 import { QuotedKick } from '@/components/kick/QuotedKick'
 import type { QuotedKick as Quoted } from '@/types/kick'
@@ -25,6 +26,7 @@ export function Composer({ replyToId, quoting, autoFocus, onPosted }: ComposerPr
   const t = useTranslations('composer')
   const errorMessage = useErrorMessage()
   const user = useAuthStore((state) => state.user)
+  const myProfile = useMyProfile()
   const files = useAttachments()
   const { post, posting } = usePostKick()
   const [content, setContent] = useState('')
@@ -54,7 +56,7 @@ export function Composer({ replyToId, quoting, autoFocus, onPosted }: ComposerPr
 
   return (
     <form onSubmit={submit} className="flex gap-3 border-b border-line p-4">
-      <Avatar id={user.id} name={user.display_name || user.username} url={user.profile?.avatar_url} size={42} />
+      <Avatar id={user.id} name={user.display_name || user.username} url={myProfile?.avatar_url ?? user.profile?.avatar_url} size={42} />
       <div className="flex min-w-0 flex-1 flex-col gap-3.5">
         <label className="block">
           <span className="sr-only">{t('label')}</span>

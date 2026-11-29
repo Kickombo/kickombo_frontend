@@ -7,6 +7,7 @@ import { Icon } from '@/components/icons/Icon'
 import { Avatar } from '@/components/ui/Avatar'
 import { useErrorMessage } from '@/hooks/useErrorMessage'
 import { usePostKick } from '@/hooks/usePostKick'
+import { useMyProfile } from '@/hooks/useProfile'
 import { useAuthStore } from '@/stores/authStore'
 
 // The one-line "Kick into the live thread…" box at the bottom of the Match Hub
@@ -14,6 +15,7 @@ export function ThreadComposer({ matchId }: { matchId: string }) {
   const t = useTranslations('match.thread')
   const errorMessage = useErrorMessage()
   const user = useAuthStore((state) => state.user)
+  const myProfile = useMyProfile()
   const { post, posting } = usePostKick()
   const [content, setContent] = useState('')
   const [error, setError] = useState('')
@@ -35,7 +37,7 @@ export function ThreadComposer({ matchId }: { matchId: string }) {
     <form onSubmit={send} className="sticky bottom-[74px] border-t border-line bg-ink px-4 pb-4 pt-2.5 md:bottom-0">
       <FormError message={error} />
       <div className="flex items-center gap-2.5">
-        <Avatar id={user.id} name={user.display_name || user.username} url={user.profile?.avatar_url} size={34} />
+        <Avatar id={user.id} name={user.display_name || user.username} url={myProfile?.avatar_url ?? user.profile?.avatar_url} size={34} />
         <label className="flex flex-1">
           <span className="sr-only">{t('label')}</span>
           <input

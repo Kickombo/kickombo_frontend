@@ -47,7 +47,9 @@ export function KickCard({ kick, rekickedBy, focused = false, inThread = false }
 
   return (
     <article onClick={open} className={`flex gap-3 border-b border-line px-4 py-3.5 ${focused ? '' : 'cursor-pointer hover:bg-[#080808]'}`}>
-      <Avatar id={kick.author.id} name={kick.author.display_name} url={kick.author.avatar_url} size={42} />
+      <Link href={`/u/${kick.author.username}`} aria-label={kick.author.display_name} className="shrink-0 self-start">
+        <Avatar id={kick.author.id} name={kick.author.display_name} url={kick.author.avatar_url} size={42} />
+      </Link>
       <div className="min-w-0 flex-1">
         {rekickedBy && (
           <div className="mb-0.5 flex items-center gap-1.5 text-[13px] text-muted">

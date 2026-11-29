@@ -3,17 +3,19 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+import { useAuthStore } from '@/stores/authStore'
 import { Icon } from '@/components/icons/Icon'
 import { KMark } from '@/components/ui/KMark'
 import { useComposerStore } from '@/stores/composerStore'
 import { AccountMenu } from './AccountMenu'
-import { NAV_ITEMS } from './navItems'
+import { NAV_ITEMS, navHref } from './navItems'
 import { SoonTag } from './SoonTag'
 
 // Web left column: wordmark, navigation, the Kick button and the signed-in account
 export function LeftNav() {
   const t = useTranslations('shell')
   const pathname = usePathname()
+  const username = useAuthStore((state) => state.user?.username)
   const openComposer = useComposerStore((state) => state.open)
 
   return (
@@ -24,17 +26,18 @@ export function LeftNav() {
       </Link>
 
       {NAV_ITEMS.map((item) => {
-        const active = item.href !== null && pathname.startsWith(item.href)
+        const href = navHref(item, username)
+        const active = href !== null && pathname.startsWith(href)
         const body = (
           <>
             <Icon name={item.icon} size={27} strokeWidth={active ? 2.4 : 1.8} />
             <span className={`hidden text-xl xl:inline ${active ? 'font-extrabold' : ''}`}>{t(`nav.${item.key}`)}</span>
           </>
         )
-        return item.href ? (
+        return href ? (
           <Link
             key={item.key}
-            href={item.href}
+            href={href}
             aria-current={active ? 'page' : undefined}
             className="flex items-center gap-[18px] rounded-full px-3 py-[11px] text-fg hover:bg-raised hover:text-fg"
           >

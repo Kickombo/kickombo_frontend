@@ -17,8 +17,13 @@ export const NAV_ITEMS: NavItem[] = [
   { key: 'predictions', icon: 'predictions', href: '/leaderboard' },
   { key: 'spaces', icon: 'spaces', href: null },
   { key: 'bookmarks', icon: 'bookmarks', href: null },
-  { key: 'profile', icon: 'profile', href: null },
+  // Filled in with the signed-in username by navHref
+  { key: 'profile', icon: 'profile', href: '/u/' },
   { key: 'more', icon: 'more', href: null },
 ]
 
 export const MOBILE_TABS: NavItem['key'][] = ['home', 'explore', 'matchHub', 'notifications', 'profile']
+
+/** The link for a nav item; the profile item opens your own profile */
+export const navHref = (item: NavItem, username?: string): string | null =>
+  item.key === 'profile' ? (username ? `/u/${username}` : null) : item.href

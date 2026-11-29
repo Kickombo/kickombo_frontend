@@ -17,7 +17,7 @@ export function QuotedKick({ kick }: { kick: Quoted }) {
     <Link href={`/kick/${kick.id}`} className="mt-3 block rounded-2xl border border-line px-3.5 py-3 text-fg hover:bg-surface hover:text-fg">
       <div className="flex items-center gap-2">
         <Avatar id={kick.author.id} name={kick.author.display_name} url={kick.author.avatar_url} size={22} />
-        <KickHeader author={kick.author} createdAt={kick.created_at} type="STANDARD" />
+        <KickHeader author={kick.author} createdAt={kick.created_at} type="STANDARD" linkName={false} />
       </div>
       {kick.content && (
         <div className="mt-1">
