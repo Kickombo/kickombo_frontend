@@ -1,0 +1,70 @@
+'use client'
+
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useTranslations } from 'next-intl'
+import { Icon } from '@/components/icons/Icon'
+import { KMark } from '@/components/ui/KMark'
+import { useComposerStore } from '@/stores/composerStore'
+import { AccountMenu } from './AccountMenu'
+import { NAV_ITEMS } from './navItems'
+import { SoonTag } from './SoonTag'
+
+// Web left column: wordmark, navigation, the Kick button and the signed-in account
+export function LeftNav() {
+  const t = useTranslations('shell')
+  const pathname = usePathname()
+  const openComposer = useComposerStore((state) => state.open)
+
+  return (
+    <nav aria-label={t('primary')} className="sticky top-0 flex h-screen w-[88px] shrink-0 flex-col gap-0.5 overflow-y-auto px-3 py-2 xl:w-[275px] xl:px-4">
+      <Link href="/home" aria-label={t('homeLink')} className="mb-1.5 flex items-center gap-2.5 px-3 py-2.5 text-fg hover:text-fg">
+        <KMark size={40} />
+        <span className="hidden font-display text-[26px] font-extrabold xl:inline">{t('brand')}</span>
+      </Link>
+
+      {NAV_ITEMS.map((item) => {
+        const active = item.href !== null && pathname.startsWith(item.href)
+        const body = (
+          <>
+            <Icon name={item.icon} size={27} strokeWidth={active ? 2.4 : 1.8} />
+            <span className={`hidden text-xl xl:inline ${active ? 'font-extrabold' : ''}`}>{t(`nav.${item.key}`)}</span>
+          </>
+        )
+        return item.href ? (
+          <Link
+            key={item.key}
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            className="flex items-center gap-[18px] rounded-full px-3 py-[11px] text-fg hover:bg-raised hover:text-fg"
+          >
+            {body}
+          </Link>
+        ) : (
+          <span key={item.key} aria-disabled="true" className="flex items-center gap-[18px] rounded-full px-3 py-[11px] text-muted">
+            {body}
+            <span className="hidden xl:inline">
+              <SoonTag />
+            </span>
+          </span>
+        )
+      })}
+
+      <button
+        type="button"
+        onClick={openComposer}
+        aria-label={t('writeKick')}
+        className="mt-3.5 flex h-[54px] items-center justify-center rounded-full bg-accent text-lg font-extrabold text-black hover:brightness-110"
+      >
+        <span className="hidden xl:inline">{t('kick')}</span>
+        <span className="xl:hidden">
+          <Icon name="plus" size={24} strokeWidth={2.4} />
+        </span>
+      </button>
+
+      <div className="mt-auto">
+        <AccountMenu />
+      </div>
+    </nav>
+  )
+}

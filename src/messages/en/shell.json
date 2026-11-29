@@ -1,0 +1,28 @@
+{
+  "brand": "Kickombo",
+  "mark": "K",
+  "primary": "Primary",
+  "homeLink": "Kickombo home",
+  "nav": {
+    "home": "Home",
+    "explore": "Explore",
+    "matchHub": "Match Hub",
+    "notifications": "Notifications",
+    "messages": "Messages",
+    "predictions": "Predictions",
+    "spaces": "Spaces",
+    "bookmarks": "Bookmarks",
+    "profile": "Profile",
+    "more": "More"
+  },
+  "soon": "Soon",
+  "soonItem": "{item} (coming soon)",
+  "kick": "Kick",
+  "writeKick": "Write a Kick",
+  "accountMenu": "Account menu",
+  "handle": "@{username}",
+  "signOut": "Sign out @{username}",
+  "feedSettings": "Feed settings (coming soon)",
+  "search": "Search",
+  "searchPlaceholder": "Search clubs, players, Kicks"
+}

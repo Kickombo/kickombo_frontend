@@ -29,7 +29,7 @@ export default function LoginPage() {
     try {
       const { user, ...tokens } = await authApi.login(formData.email, formData.password)
       login(user, tokens)
-      router.push('/dashboard')
+      router.push('/home')
     } catch (err) {
       setError(errorMessage(err))
     } finally {

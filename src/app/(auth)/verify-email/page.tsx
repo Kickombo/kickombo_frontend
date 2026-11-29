@@ -35,7 +35,7 @@ export default function VerifyEmailPage() {
     run(async () => {
       await accountApi.verifyEmail(code.trim())
       updateUser({ email_verified: true })
-      router.push('/dashboard')
+      router.push('/home')
     })
   }
 
@@ -67,7 +67,7 @@ export default function VerifyEmailPage() {
         <button type="button" onClick={resend} disabled={isLoading} className="text-soccer-green hover:underline font-semibold">
           {t('verifyEmail.resend')}
         </button>
-        <Link href="/dashboard" className="text-gray-600 hover:underline">
+        <Link href="/home" className="text-gray-600 hover:underline">
           {t('verifyEmail.skip')}
         </Link>
       </div>
