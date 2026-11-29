@@ -1,3 +1,4 @@
+import { ComposerModal } from '@/components/composer/ComposerModal'
 import { BottomTabs } from './BottomTabs'
 import { FloatingKickButton } from './FloatingKickButton'
 import { LeftNav } from './LeftNav'
@@ -28,6 +29,7 @@ export function AppShell({ children, rail }: AppShellProps) {
       </div>
       <FloatingKickButton />
       <BottomTabs />
+      <ComposerModal />
     </div>
   )
 }
