@@ -9,6 +9,7 @@ Same conventions as the backend (`backend/docs/rules/0002_documentation_conventi
 | `docs/rules/` | Rules the team must follow |
 | `docs/execution_plan/` | Plans for frontend work: scope, tasks, order, status |
 | `docs/discovery/` | Things learnt along the way: findings, decisions and why, pitfalls and fixes |
+| `docs/design/` | The design system: colours, type, components and layouts taken from the UI concept. Every screen follows it |
 
 `docs/frontend-architecture.md` predates this structure and keeps its name. Guides about consuming the API are written by the backend side in `backend/docs/frontend_guide/`.
 
