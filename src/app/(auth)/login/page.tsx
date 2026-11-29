@@ -66,6 +66,11 @@ export default function LoginPage() {
         >
           {isLoading ? t('login.submitting') : t('login.submit')}
         </button>
+        <div className="text-right">
+          <Link href="/forgot-password" className="text-sm text-soccer-green hover:underline">
+            {t('login.forgotPassword')}
+          </Link>
+        </div>
       </form>
 
       <div className="mt-6 text-center">

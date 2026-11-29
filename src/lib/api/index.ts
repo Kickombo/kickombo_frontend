@@ -1,5 +1,6 @@
 import { TokenRefresher, authStoreTokens } from '@/lib/auth'
 import { ApiClient, TokenSource } from './ApiClient'
+import { AccountApi } from './AccountApi'
 import { AuthApi } from './AuthApi'
 
 export { ApiClient } from './ApiClient'
@@ -23,3 +24,4 @@ const tokens: TokenSource = {
   renew: () => tokenRefresher.refresh(),
 }
 export const apiClient = new ApiClient(API_URL, tokens)
+export const accountApi = new AccountApi(apiClient)

@@ -35,6 +35,16 @@ export class AuthApi {
     return (await this.client.post<AuthTokens>('/api/auth/refresh', { refresh_token: refreshToken })).data
   }
 
+  /** Emails a reset code; the reply is the same whether or not the email has an account */
+  async forgotPassword(email: string): Promise<void> {
+    await this.client.post<null>('/api/auth/password/forgot', { email })
+  }
+
+  /** Sets the new password; every device is signed out */
+  async resetPassword(email: string, code: string, password: string): Promise<void> {
+    await this.client.post<null>('/api/auth/password/reset', { email, code, password })
+  }
+
   /** Signs this device out on the server */
   async logout(): Promise<void> {
     await this.client.post<null>('/api/auth/logout', {})

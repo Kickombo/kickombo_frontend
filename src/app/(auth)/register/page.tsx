@@ -50,7 +50,7 @@ export default function RegisterPage() {
         password: formData.password,
       })
       login(user, tokens)
-      router.push('/dashboard')
+      router.push('/verify-email')
     } catch (err) {
       setError(errorMessage(err))
     } finally {
