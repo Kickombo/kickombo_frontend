@@ -12,7 +12,7 @@ export function FloatingKickButton() {
   return (
     <button
       type="button"
-      onClick={open}
+      onClick={() => open()}
       aria-label={t('writeKick')}
       className="fixed bottom-[92px] right-[18px] z-40 flex h-[58px] w-[58px] items-center justify-center rounded-full bg-accent text-black shadow-[0_6px_18px_rgba(0,0,0,0.6)] md:hidden"
     >

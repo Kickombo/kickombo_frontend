@@ -9,7 +9,7 @@ import { Composer } from './Composer'
 // Opened by the Kick button (web nav) and the "+" button (phone)
 export function ComposerModal() {
   const t = useTranslations('composer')
-  const { isOpen, close } = useComposerStore()
+  const { isOpen, quoting, close } = useComposerStore()
 
   return (
     <Dialog open={isOpen} onClose={close} className="relative z-50">
@@ -22,7 +22,7 @@ export function ComposerModal() {
             </button>
             <DialogTitle className="sr-only">{t('label')}</DialogTitle>
           </div>
-          <Composer autoFocus onPosted={close} />
+          <Composer autoFocus quoting={quoting} onPosted={close} />
         </DialogPanel>
       </div>
     </Dialog>

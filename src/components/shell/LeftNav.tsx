@@ -52,7 +52,7 @@ export function LeftNav() {
 
       <button
         type="button"
-        onClick={openComposer}
+        onClick={() => openComposer()}
         aria-label={t('writeKick')}
         className="mt-3.5 flex h-[54px] items-center justify-center rounded-full bg-accent text-lg font-extrabold text-black hover:brightness-110"
       >

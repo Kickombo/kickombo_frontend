@@ -22,15 +22,27 @@
     "share": "Copy link to this kick",
     "copied": "Link copied",
     "more": "More options",
-    "delete": "Delete kick"
+    "delete": "Delete kick",
+    "quote": "Quote",
+    "rekickMenu": "Rekick or quote, {count} rekicks",
+    "shared": "Shared",
+    "ownHotTake": "Only other people can call your kick a hot take",
+    "rekickItem": "Rekick",
+    "undoRekickItem": "Undo rekick"
   },
   "reactions": {
     "AGREE": "Agree",
     "DISAGREE": "Disagree",
-    "HOT_TAKE": "Hot take"
+    "HOT_TAKE": "Hot take",
+    "ownHotTake": "Only other people can call your kick a hot take"
   },
   "media": {
     "image": "Photo {index} of {count}",
     "video": "Video"
+  },
+  "heat": {
+    "1": "HOT TAKE",
+    "2": "HEATING UP",
+    "3": "ON FIRE"
   }
 }

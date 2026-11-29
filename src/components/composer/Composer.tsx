@@ -8,17 +8,20 @@ import { useAttachments } from '@/hooks/useAttachments'
 import { useErrorMessage } from '@/hooks/useErrorMessage'
 import { usePostKick } from '@/hooks/usePostKick'
 import { useAuthStore } from '@/stores/authStore'
+import { QuotedKick } from '@/components/kick/QuotedKick'
+import type { QuotedKick as Quoted } from '@/types/kick'
 import { AttachmentStrip } from './AttachmentStrip'
 import { ComposerToolbar } from './ComposerToolbar'
 
 interface ComposerProps {
   replyToId?: string
+  quoting?: Quoted | null
   autoFocus?: boolean
   onPosted?: () => void
 }
 
 // Write a kick or a reply: text plus photos or a video (concept: the composer at the top of the web feed)
-export function Composer({ replyToId, autoFocus, onPosted }: ComposerProps) {
+export function Composer({ replyToId, quoting, autoFocus, onPosted }: ComposerProps) {
   const t = useTranslations('composer')
   const errorMessage = useErrorMessage()
   const user = useAuthStore((state) => state.user)
@@ -28,13 +31,19 @@ export function Composer({ replyToId, autoFocus, onPosted }: ComposerProps) {
   const [error, setError] = useState('')
   if (!user) return null
 
-  const canPost = (content.trim() || files.mediaIds.length) && !files.uploading && !files.failed && !posting
+  // A quote can stand without text of its own
+  const canPost = (content.trim() || files.mediaIds.length || quoting) && !files.uploading && !files.failed && !posting
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault()
     setError('')
     try {
-      await post({ content, media_ids: files.mediaIds, ...(replyToId && { reply_to_id: replyToId }) })
+      await post({
+        content,
+        media_ids: files.mediaIds,
+        ...(replyToId && { reply_to_id: replyToId }),
+        ...(quoting && { quoted_kick_id: quoting.id }),
+      })
       setContent('')
       files.clear()
       onPosted?.()
@@ -52,14 +61,17 @@ export function Composer({ replyToId, autoFocus, onPosted }: ComposerProps) {
           <textarea
             value={content}
             onChange={(event) => setContent(event.target.value)}
-            placeholder={t(replyToId ? 'replyPlaceholder' : 'placeholder')}
+            placeholder={t(replyToId ? 'replyPlaceholder' : quoting ? 'quotePlaceholder' : 'placeholder')}
             autoFocus={autoFocus}
+            // Dialogs move focus themselves; this marks the box as the one to focus
+            data-autofocus={autoFocus || undefined}
             rows={content.split('\n').length > 1 ? 4 : 1}
             className="w-full resize-none bg-transparent py-2 text-[21px] text-fg outline-none placeholder:text-muted"
           />
         </label>
         <FormError message={error || (files.failed ? errorMessage(files.failed.error) : '')} />
         <AttachmentStrip items={files.items} onRemove={files.remove} />
+        {quoting && <QuotedKick kick={quoting} />}
         <div className="flex items-center justify-between border-t border-line pt-3">
           <ComposerToolbar onFiles={files.add} />
           <button type="submit" disabled={!canPost}

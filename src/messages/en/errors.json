@@ -3,7 +3,6 @@
   "NETWORK": "Can't reach Kickombo. Check your connection and try again.",
   "PASSWORDS_DONT_MATCH": "Passwords do not match.",
   "PASSWORD_TOO_SHORT": "Password must be at least {min} characters long.",
-
   "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
   "ROUTE_NOT_FOUND": "That page or action doesn't exist.",
   "INVALID_REQUEST_BODY": "Something was wrong with the request. Please try again.",
@@ -30,5 +29,6 @@
   "MATCH_NOT_FOUND": "Match not found.",
   "MATCH_SCORE_MISSING": "This match has no final score yet.",
   "PREDICTION_LOCKED": "Predictions for this match closed at kick-off.",
-  "PREDICTION_ALREADY_MADE": "You've already predicted this match."
+  "PREDICTION_ALREADY_MADE": "You've already predicted this match.",
+  "KICK_OWN_HOT_TAKE": "Only other people can call your kick a hot take."
 }

@@ -45,6 +45,8 @@ export interface Kick extends QuotedKick {
   quoted_kick: QuotedKick | null
   counts: { replies: number; rekicks: number; quotes: number; reactions: number }
   reactions: { like: number; agree: number; disagree: number; hot_take: number }
+  // Decided by the community: 0 none, 1 Hot take, 2 Heating up, 3 On fire
+  heat: number
   viewer: { reaction: ReactionType | null; rekicked: boolean } | null
 }
 

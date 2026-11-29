@@ -29,6 +29,7 @@ export const KICK_CARD = gql`
     quoted_kick { id deleted content created_at author { ...UserSummaryFields } media { id kind url mime_type width height duration_ms } }
     counts { replies rekicks quotes reactions }
     reactions { like agree disagree hot_take }
+    heat
     viewer { reaction rekicked }
   }
   ${USER_SUMMARY}
