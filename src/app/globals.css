@@ -2,13 +2,53 @@
 /* Tailwind 4 reads the legacy JS config (soccer-* colours, animations) through @config */
 @config "../../tailwind.config.ts";
 
+/* Design tokens from the UI concept (docs/design/0001_ui_design_system.md). Use these, never hex values */
+@theme {
+  --color-ink: #000000;
+  --color-surface: #0b0d0f;
+  --color-raised: #16181c;
+  --color-line: #2f3336;
+  --color-line-strong: #536471;
+  --color-fg: #e7e9ea;
+  --color-fg-soft: #c4c8cc;
+  --color-muted: #8b9096;
+  --color-accent: #2ee07f;
+  --color-accent-hover: #7cf0b0;
+  --color-accent-deep: #12291d;
+  --color-live: #f4212e;
+  --color-live-strong: #c81e2a;
+  --color-live-text: #ff6b74;
+  --color-amber: #ffb547;
+  --color-info: #8fb8ff;
+  --color-hot: #ff8a3d;
+  --color-pitch: #0e3b27;
+  --color-premium: #f5a524;
+
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-barlow), "Arial Narrow", sans-serif;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
   
+  html {
+    color-scheme: dark;
+  }
+
   body {
-    @apply bg-gray-50 text-gray-900;
+    @apply bg-ink font-sans text-fg;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  a {
+    color: var(--color-accent);
+  }
+
+  a:hover {
+    color: var(--color-accent-hover);
   }
 }
 

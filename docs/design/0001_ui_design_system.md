@@ -8,7 +8,7 @@ Dark, X-like, football-first: pure black ground, light text, hairline dividers, 
 
 ## Colours
 
-Tokens live in `src/app/globals.css` (`@theme`). Use the token, never the hex.
+Tokens live in `src/app/globals.css` (`@theme`): `bg-ink`, `text-fg`, `border-line`, `text-accent` and so on. Use the token, never the hex. Fonts: `font-sans` (Figtree, the default) and `font-display` (Barlow Condensed).
 
 | Token | Hex | Use |
 |---|---|---|
@@ -17,8 +17,8 @@ Tokens live in `src/app/globals.css` (`@theme`). Use the token, never the hex.
 | `raised` | `#16181C` | Inputs, chips, pill buttons, prediction bars |
 | `line` | `#2F3336` | Every divider and border |
 | `line-strong` | `#536471` | Outlined secondary buttons, dashed "add" chips |
-| `text` | `#E7E9EA` | Main text; also the light "Follow" button fill |
-| `text-soft` | `#C4C8CC` | Longer secondary copy (bios, card descriptions) |
+| `fg` | `#E7E9EA` | Main text; also the light "Follow" button fill |
+| `fg-soft` | `#C4C8CC` | Longer secondary copy (bios, card descriptions) |
 | `muted` | `#8B9096` | Handles, times, counts, inactive tabs |
 | `accent` | `#2EE07F` | Active tab bar, primary buttons, links, verified check, credibility, "your pick". Switchable later (the concept offers `#1D9BF0`, `#FFB547`, `#C9F31D`) |
 | `accent-hover` | `#7CF0B0` | Link hover |
@@ -30,6 +30,7 @@ Tokens live in `src/app/globals.css` (`@theme`). Use the token, never the hex.
 | `info` | `#8FB8FF` | ANALYSIS label |
 | `hot` | `#FF8A3D` | Hot take flame |
 | `pitch` | `#0E3B27` | Formation board and profile banner pitch |
+| `premium` | `#F5A524` | Premium star |
 
 Text on the accent is black. Badge rule: **verified** is an accent-filled circle with a black tick; **premium** is a gold star (`#F5A524`). Different colour and shape.
 
@@ -52,7 +53,7 @@ Text on the accent is black. Badge rule: **verified** is an accent-filled circle
 - Avatars: 42px web, 40px mobile feed, 36px live thread; initials on a colour when there is no photo.
 - Cards inside kicks (media, prediction, board): 16px radius, `line` border.
 - Pills: full radius. Primary: accent fill, black 800 text. Secondary: `line-strong` outline. Chips: `raised` fill with `line` border.
-- Tabs: text centred; the active one is `text` 700 with a 4px accent bar (50–56px wide) underneath; inactive ones are `muted`.
+- Tabs: text centred; the active one is `fg` 700 with a 4px accent bar (50–56px wide) underneath; inactive ones are `muted`.
 - Touch targets at least 44px.
 
 ## Icons

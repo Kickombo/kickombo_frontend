@@ -16,7 +16,7 @@ _2026-11-29._ Rebuild the frontend to the UI concept ([design 0001](../design/00
 | # | Group | Task | Status |
 |---|---|---|---|
 | 1 | 6A | This plan and design 0001 | Done |
-| 2 | 6A | Tokens and fonts: `@theme` colours, Figtree and Barlow Condensed, dark base | To do |
+| 2 | 6A | Tokens and fonts: `@theme` colours, Figtree and Barlow Condensed, dark base | Done |
 | 3 | 6A | App shell: web left nav and right rail frame, phone header, bottom tab bar and floating Kick button; icons from the concept | To do |
 | 4 | 6B | Kick card (text, media, quote, rekicked-by, deleted placeholder, actions, reactions) | To do |
 | 5 | 6B | Home feed at `/home` with For you / Following / Live tabs and infinite scroll; composer with photo and video upload | To do |
