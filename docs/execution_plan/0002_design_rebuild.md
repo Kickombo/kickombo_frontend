@@ -10,7 +10,7 @@ _2026-11-29._ Rebuild the frontend to the UI concept ([design 0001](../design/00
 | F2 | Verified badge follows the concept: accent circle, black tick (was blue). Premium stays a gold star. **Decided by Possible 2026-11-29** |
 | F3 | Out-of-MVP navigation shows as disabled "Soon" items where the concept's layout has them; pages that don't exist yet are never linked. **Decided by Possible 2026-11-29** |
 | F4 | The signed-in home is `/home` (the concept's "Home"); `/dashboard` redirects there |
-| F5 | Agree / Disagree / Hot take pills show on every kick (the concept shows them on a hot take); the heart in the action row is Like. One reaction per person, so choosing one replaces another. For review |
+| F5 | Agree / Disagree / Hot take pills show on every kick; the heart in the action row is Like. One reaction per person. Hot-take status is community-driven (backend plan 0003, K12). **Decided by Possible 2026-11-29** |
 
 ## Tasks
 
