@@ -1,8 +1,11 @@
 {
-  "tagline": "The social platform for sports fans. Share kicks, make predictions, and engage with the global football community.",
+  "headline": "Football, live.",
+  "tagline": "The social platform for football fans. Share kicks, call results before kick-off, and argue tactics with people who watch as closely as you do.",
+  "joinToday": "Join today.",
+  "haveAccount": "Already have an account?",
   "features": {
-    "kicks": { "icon": "📱", "title": "Share Kicks", "body": "Post your thoughts, analysis, and predictions about matches, players, and teams." },
-    "predictions": { "icon": "🎯", "title": "Make Predictions", "body": "Predict match outcomes and build your credibility score in the community." },
-    "live": { "icon": "⚽", "title": "Live Updates", "body": "Get real-time match updates and engage in live discussions during games." }
+    "kicks": { "title": "Share Kicks", "body": "Post takes, photos and clips about matches, players and tactics." },
+    "predictions": { "title": "Make Predictions", "body": "Call results before kick-off and build your credibility score." },
+    "live": { "title": "Live threads", "body": "Every live match gets a thread. Kick into it as the game happens." }
   }
 }

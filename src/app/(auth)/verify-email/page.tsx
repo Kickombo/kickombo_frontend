@@ -64,10 +64,10 @@ export default function VerifyEmailPage() {
       </form>
 
       <div className="mt-6 flex justify-between text-sm">
-        <button type="button" onClick={resend} disabled={isLoading} className="text-soccer-green hover:underline font-semibold">
+        <button type="button" onClick={resend} disabled={isLoading} className="text-accent hover:text-accent-hover font-semibold">
           {t('verifyEmail.resend')}
         </button>
-        <Link href="/home" className="text-gray-600 hover:underline">
+        <Link href="/home" className="text-muted hover:text-accent-hover">
           {t('verifyEmail.skip')}
         </Link>
       </div>

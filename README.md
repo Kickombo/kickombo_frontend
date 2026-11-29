@@ -6,9 +6,9 @@ Read [CLAUDE.md](CLAUDE.md) and [docs/rules/](docs/rules) before contributing. H
 
 ## First time
 
-1. **Check the build configs before the first build.** `postcss.config.mjs`, `tailwind.config.ts` and `next.config.ts` run as code on every `npm run dev` and `npm run build`, and this repo once carried a hidden payload in one of them (see [docs/discovery/0003](docs/discovery/0003_security_incident_postcss_payload.md)). This command must print nothing:
+1. **Check the build configs before the first build.** `postcss.config.mjs` and `next.config.ts` run as code on every `npm run dev` and `npm run build`, and this repo once carried a hidden payload in one of them (see [docs/discovery/0003](docs/discovery/0003_security_incident_postcss_payload.md)). This command must print nothing:
    ```bash
-   awk 'length($0) > 400 { print FILENAME ": line " FNR " is suspiciously long" }' postcss.config.mjs tailwind.config.ts next.config.ts
+   awk 'length($0) > 400 { print FILENAME ": line " FNR " is suspiciously long" }' postcss.config.mjs next.config.ts
    ```
 2. `npm install`
 3. `cp .env.example .env.local`. The defaults point at a backend on `http://localhost:5500`.

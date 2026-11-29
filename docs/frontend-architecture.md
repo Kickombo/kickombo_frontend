@@ -9,7 +9,7 @@ Kickombo is "Twitter for sports", football first. This document describes how th
 | Concern | Choice | Why / where |
 |---|---|---|
 | Framework | Next.js 15 (App Router), React 19 | `src/app/` |
-| Styling | Tailwind CSS 4, legacy JS config loaded with `@config` | `src/app/globals.css`, `tailwind.config.ts` (`soccer-*` colours) |
+| Styling | Tailwind CSS 4; design tokens in `@theme` (no JS config) | `src/app/globals.css`, [design 0001](design/0001_ui_design_system.md) |
 | GraphQL + real time | Apollo Client 4 with `@apollo/client-integration-nextjs`, subscriptions over `graphql-ws` | `src/lib/graphql/`, [discovery 0002](discovery/0002_graphql_client_apollo.md) |
 | REST (auth, uploads, reports) | `ApiClient` class over `fetch` | `src/lib/api/` |
 | Client state | Zustand (auth session, persisted) | `src/stores/authStore.ts` |
@@ -25,27 +25,34 @@ src/
 ├── app/                      # Routes (App Router)
 │   ├── layout.tsx            # <html lang>, NextIntlClientProvider, Providers, metadata from the catalogue
 │   ├── page.tsx              # Landing page
-│   ├── (auth)/login, register
-│   └── (dashboard)/dashboard
+│   ├── (auth)/login, register, verify-email, forgot-password
+│   ├── (app)/home            # Signed-in home: feed tabs, composer, feed
+│   ├── (app)/kick/[id]       # Thread: the kicks above, the kick, replies
+│   └── (dashboard)/dashboard # Redirects to /home
 ├── components/
 │   ├── badges/               # VerifiedBadge, PremiumBadge, UserBadges
 │   ├── providers.tsx         # ApolloNextAppProvider
-│   ├── auth/                 # AuthCard, FormField, FormError
-│   └── dashboard/            # DashboardHeader, ProfileCard, KickComposer, KickCard
-├── graphql/                  # Typed GraphQL documents (subscriptions/matchUpdated.ts)
-├── hooks/                    # useLiveMatch, useErrorMessage
+│   ├── auth/                 # AuthCard, FormField, FormError, FormNotice, SubmitButton
+│   ├── shell/                # AppShell: web nav and right rail, phone header, tab bar, Kick button
+│   ├── kick/                 # KickCard and its parts (media, quote, reactions, actions)
+│   ├── feed/                 # FeedList, LoadMore (endless scrolling)
+│   ├── composer/             # Composer, upload strip, toolbar, dialog
+│   └── icons/, ui/           # Line icons from the concept, Avatar, KMark, Spinner
+├── graphql/                  # Typed GraphQL documents: kicks/, feeds/, subscriptions/
+├── hooks/                    # useFeed, useThread, useKickActions, useAttachments, usePostKick, useRequireAuth, ...
 ├── i18n/                     # Locale config, per-request config, typed AppConfig
 ├── lib/
-│   ├── api/                  # ApiClient, ApiError, AuthApi, singletons
+│   ├── api/                  # ApiClient, ApiError, AuthApi, AccountApi, MediaApi, singletons
+│   ├── auth/                 # TokenRefresher (one refresh at a time) and its store
+│   ├── media/                # MediaProbe (size, dimensions, video length before upload)
 │   ├── errors/               # AppError (code + params)
-│   └── graphql/              # endpoints, ApolloLinkFactory, makeClient
-├── messages/<locale>/        # UI text: common, metadata, home, auth, dashboard, errors
-├── mocks/                    # Placeholder content until the real feed exists
-├── stores/                   # Zustand stores
+│   └── graphql/              # endpoints, ApolloLinkFactory, makeClient, cachePolicies (paged lists)
+├── messages/<locale>/        # UI text: one file per area (shell, feed, kick, composer, auth, errors, ...)
+├── stores/                   # Zustand stores (auth session, composer open)
 └── types/                    # Shared domain types
 ```
 
-`(auth)` and `(dashboard)` are route groups, so the URLs are `/login`, `/register` and `/dashboard`.
+`(auth)`, `(app)` and `(dashboard)` are route groups, so the URLs are `/login`, `/home`, `/kick/<id>` and so on. How screens look is in [design 0001](design/0001_ui_design_system.md).
 
 ## Data layer
 
@@ -72,7 +79,6 @@ All UI text lives in `src/messages/<locale>/*.json`; there are no hard-coded str
   - `useErrorMessage()(error)` turns any error into a message: the code's entry in `messages/<locale>/errors.json`, else the backend's message, else a generic one.
   - Backend codes are listed in `../backend/docs/frontend_guide/0002_error_codes_and_responses.md`.
   - Client-side checks use their own codes: `new AppError('PASSWORD_TOO_SHORT', { min: 6 })`.
-- **Placeholder content:** sample kicks are data, not UI text, so they live in `src/mocks/`. They go away when the feed is built.
 
 Reading the locale from the request makes pages render on demand rather than statically. That's the cost of following the browser's language. Locale-prefixed URLs (`/fr/...`) can make them static later, if SEO needs it.
 

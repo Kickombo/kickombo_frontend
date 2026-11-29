@@ -106,9 +106,9 @@ export default function RegisterPage() {
       </form>
 
       <div className="mt-6 text-center">
-        <p className="text-gray-600">
+        <p className="text-muted">
           {t('register.haveAccount')}{' '}
-          <Link href="/login" className="text-soccer-green hover:underline font-semibold">
+          <Link href="/login" className="text-accent hover:text-accent-hover font-semibold">
             {t('register.signIn')}
           </Link>
         </p>
