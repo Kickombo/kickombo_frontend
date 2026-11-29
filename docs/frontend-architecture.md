@@ -63,7 +63,7 @@ src/
 Both carry `Authorization: Bearer <token>` from the auth store and the UI locale. During server rendering only the HTTP link exists. A typed document plus a hook is the pattern:
 
 ```ts
-const { match } = useLiveMatch(matchId) // MATCH_UPDATED subscription, cached as Match:<id>
+const { match } = useMatch(matchId) // MATCH query kept live by MATCH_UPDATED and MATCH_EVENT_ADDED, cached as Match:<id>
 ```
 
 **REST (auth, media upload, reports).** `apiClient` and `authApi` from `@/lib/api`. Every response has the backend's single shape (`success`, `code`, `message`, `data`). Failures throw `ApiError` with the backend `code`, and network failures throw `AppError('NETWORK')`.

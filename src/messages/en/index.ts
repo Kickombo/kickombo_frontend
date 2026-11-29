@@ -6,11 +6,12 @@ import errors from './errors.json'
 import feed from './feed.json'
 import home from './home.json'
 import kick from './kick.json'
+import match from './match.json'
 import metadata from './metadata.json'
 import shell from './shell.json'
 import thread from './thread.json'
 
 // The source catalogue: every other locale must provide the same keys
-const en = { common, metadata, home, auth, badges, errors, shell, feed, kick, composer, thread }
+const en = { common, metadata, home, auth, badges, errors, shell, feed, kick, composer, thread, match }
 
 export default en

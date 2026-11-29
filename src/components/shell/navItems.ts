@@ -11,7 +11,7 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { key: 'home', icon: 'home', href: '/home' },
   { key: 'explore', icon: 'explore', href: null },
-  { key: 'matchHub', icon: 'matchHub', href: null },
+  { key: 'matchHub', icon: 'matchHub', href: '/matches' },
   { key: 'notifications', icon: 'notifications', href: null },
   { key: 'messages', icon: 'messages', href: null },
   { key: 'predictions', icon: 'predictions', href: null },

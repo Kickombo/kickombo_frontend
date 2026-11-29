@@ -3,6 +3,8 @@
 import { useState } from 'react'
 import { Composer } from '@/components/composer/Composer'
 import { FeedList } from '@/components/feed/FeedList'
+import { LiveNowCard } from '@/components/match/LiveNowCard'
+import { LiveStrip } from '@/components/match/LiveStrip'
 import { AppShell } from '@/components/shell/AppShell'
 import { FeedTab, FeedTabs } from '@/components/shell/FeedTabs'
 import { useRequireAuth } from '@/hooks/useRequireAuth'
@@ -14,8 +16,9 @@ export default function HomePage() {
   if (!user) return null
 
   return (
-    <AppShell>
+    <AppShell rail={<LiveNowCard />}>
       <FeedTabs value={tab} onChange={setTab} />
+      <LiveStrip />
       <div className="hidden md:block">
         <Composer />
       </div>
