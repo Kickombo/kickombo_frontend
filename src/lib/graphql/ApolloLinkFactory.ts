@@ -5,8 +5,19 @@ import { OperationTypeNode } from 'graphql'
 import { createClient } from 'graphql-ws'
 import { GRAPHQL_HTTP_URL, GRAPHQL_WS_URL } from './endpoints'
 
-// Resolves to the access token to send, refreshing it first when it is about to expire
-export type TokenProvider = () => Promise<string | null>
+/** Access tokens for Apollo: the current one (fresh), and a forced renewal after a rejection */
+export interface ApolloTokens {
+  token(): Promise<string | null>
+  renew(): Promise<boolean>
+  /** False once there is no refresh token left (signed out) */
+  canRenew(): boolean
+}
+
+// The backend closes the socket with this code when the token is missing, bad or signed out
+const FORBIDDEN = 4403
+
+const closeCode = (event: unknown): number | undefined =>
+  typeof event === 'object' && event !== null && 'code' in event ? Number((event as { code: unknown }).code) : undefined
 
 /**
  * Builds the Apollo link chain: queries and mutations over HTTP,
@@ -14,7 +25,10 @@ export type TokenProvider = () => Promise<string | null>
  * the current access token and sent in the UI's locale.
  */
 export class ApolloLinkFactory {
-  constructor(private getToken: TokenProvider) {}
+  // Set by a 4403 close: the next connection attempt refreshes before it sends a token
+  private renewBeforeConnect = false
+
+  constructor(private tokens: ApolloTokens) {}
 
   create(): ApolloLink {
     const http = this.authLink().concat(new HttpLink({ uri: GRAPHQL_HTTP_URL }))
@@ -31,7 +45,7 @@ export class ApolloLinkFactory {
 
   private authLink(): ApolloLink {
     return new SetContextLink(async (prevContext) => {
-      const token = await this.getToken()
+      const token = await this.tokens.token()
       return {
         headers: {
           ...prevContext.headers,
@@ -49,8 +63,19 @@ export class ApolloLinkFactory {
         url: GRAPHQL_WS_URL,
         // A function, so every reconnect sends the current token
         connectionParams: async () => {
-          const token = await this.getToken()
+          if (this.renewBeforeConnect) {
+            this.renewBeforeConnect = false
+            await this.tokens.renew()
+          }
+          const token = await this.tokens.token()
           return token ? { authorization: `Bearer ${token}` } : {}
+        },
+        // Rejected token: refresh and reconnect, unless the user is signed out
+        shouldRetry: (event) => closeCode(event) !== FORBIDDEN || this.tokens.canRenew(),
+        on: {
+          closed: (event) => {
+            if (closeCode(event) === FORBIDDEN) this.renewBeforeConnect = true
+          },
         },
       })
     )
