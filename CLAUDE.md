@@ -24,4 +24,4 @@ Dev server at http://localhost:3000; backend expected at http://localhost:5500. 
 
 ## PACE
 
-Current: `task`
+Current: `phase`
