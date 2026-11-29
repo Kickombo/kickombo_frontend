@@ -24,5 +24,6 @@
   "signOut": "Sign out @{username}",
   "feedSettings": "Feed settings (coming soon)",
   "search": "Search",
+  "back": "Back",
   "searchPlaceholder": "Search clubs, players, Kicks"
 }

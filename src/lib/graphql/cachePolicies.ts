@@ -1,0 +1,31 @@
+import type { TypePolicies } from '@apollo/client'
+
+interface PageShape {
+  items: unknown[]
+  next_cursor: string | null
+}
+
+// A cursor page appends to what's cached; a first page (no `after`) replaces it, so a refetch starts fresh
+const appendPages = (existing: PageShape | undefined, incoming: PageShape, after: unknown): PageShape =>
+  after && existing ? { ...incoming, items: [...existing.items, ...incoming.items] } : incoming
+
+export const typePolicies: TypePolicies = {
+  Query: {
+    fields: {
+      feed: { keyArgs: ['kind'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
+      userKicks: { keyArgs: ['user_id'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
+      thread: {
+        keyArgs: ['id'],
+        merge: (existing, incoming, { args }) =>
+          args?.after && existing ? { ...incoming, replies: appendPages(existing.replies, incoming.replies, args.after) } : incoming,
+      },
+    },
+  },
+  // Kicks are cached once by id: a reaction anywhere updates every place the kick shows
+  Kick: { keyFields: ['id'] },
+  UserSummary: { keyFields: ['id'] },
+  // Nested objects without ids: take the newest whole
+  KickCounts: { merge: true },
+  ReactionCounts: { merge: true },
+  KickViewerState: { merge: true },
+}

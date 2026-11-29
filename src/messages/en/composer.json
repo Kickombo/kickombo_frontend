@@ -1,0 +1,27 @@
+{
+  "placeholder": "What's the play?",
+  "replyPlaceholder": "Post your reply",
+  "label": "Write a Kick",
+  "modes": {
+    "kick": "Kick",
+    "analysis": "Analysis",
+    "prediction": "Prediction"
+  },
+  "tools": {
+    "media": "Add photos or a video",
+    "board": "Formation board",
+    "prediction": "Prediction",
+    "pdf": "Attach PDF report",
+    "match": "Tag a match",
+    "emoji": "Emoji",
+    "schedule": "Schedule"
+  },
+  "soonTool": "{tool} (coming soon)",
+  "post": "Kick",
+  "reply": "Reply",
+  "posting": "Posting...",
+  "uploading": "Uploading...",
+  "uploadFailed": "Upload failed",
+  "removeFile": "Remove this file",
+  "close": "Close"
+}
