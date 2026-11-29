@@ -75,7 +75,9 @@ export function EditProfileDialog({ profile, open, onClose }: EditProfileDialogP
   return (
     <Dialog open={open} onClose={onClose} className="relative z-50">
       <div className="fixed inset-0 bg-[#5b7083]/40" aria-hidden="true" />
-      <div className="fixed inset-0 flex items-start justify-center overflow-y-auto sm:py-10">
+      {/* The scroller has no padding, so the sticky header sticks at its very top */}
+      <div className="fixed inset-0 overflow-y-auto">
+        <div className="flex min-h-full items-start justify-center sm:py-10">
         <DialogPanel className="min-h-full w-full bg-ink sm:min-h-0 sm:max-w-[600px] sm:rounded-2xl">
           <div className="sticky top-0 z-10 flex items-center gap-4 bg-ink/90 px-3 py-2 backdrop-blur">
             <button type="button" onClick={onClose} aria-label={t('close')} className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-raised">
@@ -100,6 +102,7 @@ export function EditProfileDialog({ profile, open, onClose }: EditProfileDialogP
             <ClubPicker value={clubs} onChange={setClubs} />
           </div>
         </DialogPanel>
+        </div>
       </div>
     </Dialog>
   )

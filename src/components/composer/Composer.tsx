@@ -9,6 +9,7 @@ import { useErrorMessage } from '@/hooks/useErrorMessage'
 import { usePostKick } from '@/hooks/usePostKick'
 import { useMyProfile } from '@/hooks/useProfile'
 import { useAuthStore } from '@/stores/authStore'
+import { FormationBuilder } from '@/components/board/FormationBuilder'
 import { QuotedKick } from '@/components/kick/QuotedKick'
 import type { QuotedKick as Quoted } from '@/types/kick'
 import { AttachmentStrip } from './AttachmentStrip'
@@ -31,6 +32,7 @@ export function Composer({ replyToId, quoting, autoFocus, onPosted }: ComposerPr
   const { post, posting } = usePostKick()
   const [content, setContent] = useState('')
   const [error, setError] = useState('')
+  const [building, setBuilding] = useState(false)
   if (!user) return null
 
   // A quote can stand without text of its own
@@ -75,13 +77,26 @@ export function Composer({ replyToId, quoting, autoFocus, onPosted }: ComposerPr
         <AttachmentStrip items={files.items} onRemove={files.remove} />
         {quoting && <QuotedKick kick={quoting} />}
         <div className="flex items-center justify-between border-t border-line pt-3">
-          <ComposerToolbar onFiles={files.add} />
+          {/* Boards are their own posts: not in replies or quotes (decision F6) */}
+          <ComposerToolbar onFiles={files.add} onBoard={replyToId || quoting ? undefined : () => setBuilding(true)} />
           <button type="submit" disabled={!canPost}
             className="h-[38px] rounded-full bg-fg px-5 font-extrabold text-black disabled:opacity-55">
             {posting ? t('posting') : t(replyToId ? 'reply' : 'post')}
           </button>
         </div>
       </div>
+      {building && (
+        <FormationBuilder
+          open
+          initialContent={content}
+          onClose={() => setBuilding(false)}
+          onPosted={() => {
+            setBuilding(false)
+            setContent('')
+            onPosted?.()
+          }}
+        />
+      )}
     </form>
   )
 }

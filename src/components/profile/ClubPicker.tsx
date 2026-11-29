@@ -11,10 +11,12 @@ import type { Team } from '@/types/match'
 interface ClubPickerProps {
   value: Team[]
   onChange: (teams: Team[]) => void
+  /** Defaults to "Favourite clubs" */
+  label?: string
 }
 
 // Chosen clubs as chips, with a search to add more (the server enforces the limit)
-export function ClubPicker({ value, onChange }: ClubPickerProps) {
+export function ClubPicker({ value, onChange, label }: ClubPickerProps) {
   const t = useTranslations('profile.edit')
   const [query, setQuery] = useState('')
   const { data } = useQuery(SEARCH_TEAMS, { variables: { query }, skip: query.trim().length < 2 })
@@ -22,7 +24,7 @@ export function ClubPicker({ value, onChange }: ClubPickerProps) {
 
   return (
     <div>
-      <span className="mb-2 block text-sm font-semibold">{t('clubs')}</span>
+      <span className="mb-2 block text-sm font-semibold">{label ?? t('clubs')}</span>
       <div className="mb-2 flex flex-wrap gap-1.5">
         {value.map((team) => (
           <span key={team.id} className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-raised pl-1 pr-1 text-[13px] font-semibold">
