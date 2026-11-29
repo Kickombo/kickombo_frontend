@@ -9,7 +9,7 @@ _2026-10-25_
 | 3 | `ApolloNextAppProvider` in `src/components/providers.tsx` | Done |
 | 4 | First subscription `MATCH_UPDATED` and `useLiveMatch(matchId)` hook | Done, verified against the backend |
 | 5 | One token source: REST (`ApiClient`) and Apollo both read the Zustand auth store | Done |
-| 6 | Refresh the token and reconnect when the socket closes with 4403 (needs the backend refresh endpoint) | To do |
+| 6 | Refresh the token and reconnect when the socket closes with 4403 (needs the backend refresh endpoint) | In progress: `TokenRefresher` (one refresh at a time, renewed a minute before expiry) feeds REST, Apollo HTTP and WebSocket connection params; REST retries once after a 401. The 4403 reconnect is backend plan 0002, task 15 |
 | 7 | Generate TypeScript types from the backend schema (GraphQL Code Generator) instead of hand-written types | To do |
 | 8 | next-intl with typed, locale-ready catalogues; all UI text moved out of components; errors shown by code (`useErrorMessage`) | Done |
 | 9 | Login and register call the real backend (`AuthApi`) instead of mocks; fixed links to `/login` and `/register` | Done, verified against the backend |

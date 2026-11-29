@@ -1,14 +1,13 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { UserBadges } from '@/components/badges/UserBadges'
-import { useAuthStore, type User } from '@/stores/authStore'
+import { useSignOut } from '@/hooks/useSignOut'
+import type { User } from '@/stores/authStore'
 
 export function DashboardHeader({ user }: { user: User }) {
   const t = useTranslations()
-  const logout = useAuthStore((state) => state.logout)
-  const router = useRouter()
+  const signOut = useSignOut()
 
   return (
     <header className="bg-white shadow-sm border-b border-gray-200">
@@ -21,10 +20,7 @@ export function DashboardHeader({ user }: { user: User }) {
               <UserBadges user={user} />
             </span>
             <button
-              onClick={() => {
-                logout()
-                router.push('/')
-              }}
+              onClick={signOut}
               className="btn-secondary text-sm"
             >
               {t('common.signOut')}

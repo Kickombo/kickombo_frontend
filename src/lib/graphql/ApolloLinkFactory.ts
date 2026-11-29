@@ -5,7 +5,8 @@ import { OperationTypeNode } from 'graphql'
 import { createClient } from 'graphql-ws'
 import { GRAPHQL_HTTP_URL, GRAPHQL_WS_URL } from './endpoints'
 
-export type TokenProvider = () => string | null
+// Resolves to the access token to send, refreshing it first when it is about to expire
+export type TokenProvider = () => Promise<string | null>
 
 /**
  * Builds the Apollo link chain: queries and mutations over HTTP,
@@ -29,8 +30,8 @@ export class ApolloLinkFactory {
   }
 
   private authLink(): ApolloLink {
-    return new SetContextLink((prevContext) => {
-      const token = this.getToken()
+    return new SetContextLink(async (prevContext) => {
+      const token = await this.getToken()
       return {
         headers: {
           ...prevContext.headers,
@@ -47,8 +48,8 @@ export class ApolloLinkFactory {
       createClient({
         url: GRAPHQL_WS_URL,
         // A function, so every reconnect sends the current token
-        connectionParams: () => {
-          const token = this.getToken()
+        connectionParams: async () => {
+          const token = await this.getToken()
           return token ? { authorization: `Bearer ${token}` } : {}
         },
       })

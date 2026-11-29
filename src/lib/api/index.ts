@@ -1,14 +1,25 @@
-import { useAuthStore } from '@/stores/authStore'
-import { ApiClient } from './ApiClient'
+import { TokenRefresher, authStoreTokens } from '@/lib/auth'
+import { ApiClient, TokenSource } from './ApiClient'
 import { AuthApi } from './AuthApi'
 
 export { ApiClient } from './ApiClient'
-export type { ApiSuccess } from './ApiClient'
+export type { ApiSuccess, TokenSource } from './ApiClient'
 export { ApiError } from './ApiError'
-export type { AuthSession, RegisterInput } from './AuthApi'
+export type { AuthSession, AuthTokens, RegisterInput } from './AuthApi'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5500'
 
-// One token source for REST and GraphQL: the auth store
-export const apiClient = new ApiClient(API_URL, () => useAuthStore.getState().token)
-export const authApi = new AuthApi(apiClient)
+// Auth calls use the stored token as is: refreshing from inside a refresh would loop
+const authClient = new ApiClient(API_URL, {
+  token: async () => authStoreTokens.accessToken(),
+  renew: async () => false,
+})
+export const authApi = new AuthApi(authClient)
+
+// One token source for REST, GraphQL and the WebSocket: the auth store, kept fresh by one refresher
+export const tokenRefresher = new TokenRefresher(authStoreTokens, (refreshToken) => authApi.refresh(refreshToken))
+const tokens: TokenSource = {
+  token: () => tokenRefresher.freshAccessToken(),
+  renew: () => tokenRefresher.refresh(),
+}
+export const apiClient = new ApiClient(API_URL, tokens)
