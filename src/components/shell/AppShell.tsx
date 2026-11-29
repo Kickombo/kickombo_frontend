@@ -4,6 +4,7 @@ import { FloatingKickButton } from './FloatingKickButton'
 import { LeftNav } from './LeftNav'
 import { MobileHeader } from './MobileHeader'
 import { RightRail } from './RightRail'
+import { NotificationsLive } from '@/components/notifications/NotificationsLive'
 
 interface AppShellProps {
   children: React.ReactNode
@@ -30,6 +31,7 @@ export function AppShell({ children, rail }: AppShellProps) {
       <FloatingKickButton />
       <BottomTabs />
       <ComposerModal />
+      <NotificationsLive />
     </div>
   )
 }

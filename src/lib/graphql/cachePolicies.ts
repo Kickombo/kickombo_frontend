@@ -14,6 +14,7 @@ export const typePolicies: TypePolicies = {
     fields: {
       feed: { keyArgs: ['kind'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
       userKicks: { keyArgs: ['user_id', 'tab'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
+      notifications: { keyArgs: ['filter'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
       userPredictions: { keyArgs: ['user_id'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
       followers: { keyArgs: ['user_id'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
       following: { keyArgs: ['user_id'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },

@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl'
 import { useAuthStore } from '@/stores/authStore'
 import { Icon } from '@/components/icons/Icon'
 import { MOBILE_TABS, NAV_ITEMS, navHref } from './navItems'
+import { UnreadBadge } from '@/components/notifications/UnreadBadge'
 
 // Phone tab bar: Home, Explore, Match Hub, Notifications, Profile
 export function BottomTabs() {
@@ -25,8 +26,9 @@ export function BottomTabs() {
         const icon = <Icon name={item.icon} size={26} strokeWidth={active ? 2.4 : 1.7} />
         return href ? (
           <Link key={item.key} href={href} aria-label={t(`nav.${item.key}`)} aria-current={active ? 'page' : undefined}
-            className="flex h-12 w-12 items-center justify-center text-fg hover:text-fg">
+            className="relative flex h-12 w-12 items-center justify-center text-fg hover:text-fg">
             {icon}
+            {item.key === 'notifications' && <UnreadBadge variant="dot" />}
           </Link>
         ) : (
           <span key={item.key} aria-disabled="true" aria-label={t('soonItem', { item: t(`nav.${item.key}`) })}
