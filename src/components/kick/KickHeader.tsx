@@ -16,6 +16,7 @@ interface KickHeaderProps {
 // Name, badges, @handle · time, and the ANALYSIS / PREDICTION label
 export function KickHeader({ author, createdAt, type, heat = 0 }: KickHeaderProps) {
   const t = useTranslations('kick')
+  const tp = useTranslations('prediction')
   const label = LABEL[type]
 
   return (
@@ -29,6 +30,14 @@ export function KickHeader({ author, createdAt, type, heat = 0 }: KickHeaderProp
         <span className={`ml-2 rounded px-1.5 py-0.5 text-xs font-bold text-black ${label}`}>{t(`types.${type}`)}</span>
       )}
       <HeatLabel heat={heat} />
+      {type === 'PREDICTION' && (
+        <span className="ml-auto text-xs text-muted">
+          {tp('credibility')}{' '}
+          <span className="font-bold text-accent">
+            {author.predictions_settled < 10 ? tp('newPredictor') : Math.round(author.credibility_score)}
+          </span>
+        </span>
+      )}
     </div>
   )
 }

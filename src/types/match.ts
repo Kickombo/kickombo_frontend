@@ -32,4 +32,5 @@ export interface Match {
   away_team: Team
   split: { home_win: number; draw: number; away_win: number; total: number }
   events?: MatchEvent[]
+  my_prediction?: { id: string; outcome: 'HOME_WIN' | 'DRAW' | 'AWAY_WIN'; confidence: number; kick_id: string | null } | null
 }

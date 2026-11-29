@@ -1,6 +1,7 @@
 'use client'
 
 import { useFormatter, useTranslations } from 'next-intl'
+import { PickButtons } from '@/components/prediction/PickButtons'
 import type { Match } from '@/types/match'
 
 // "Fans predict the final result": home / draw / away as one bar (concept: Match Hub)
@@ -32,6 +33,7 @@ export function PredictionSplit({ match }: { match: Match }) {
           </span>
         </div>
       )}
+      <PickButtons match={match} />
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import { gql } from '@apollo/client'
+import { MATCH_CARD } from '../matches/fragments'
 
 export const USER_SUMMARY = gql`
   fragment UserSummaryFields on UserSummary {
@@ -10,6 +11,7 @@ export const USER_SUMMARY = gql`
     is_verified
     is_premium
     credibility_score
+    predictions_settled
   }
 `
 
@@ -30,7 +32,9 @@ export const KICK_CARD = gql`
     counts { replies rekicks quotes reactions }
     reactions { like agree disagree hot_take }
     heat
+    prediction { id outcome confidence match { ...MatchCard } }
     viewer { reaction rekicked }
   }
   ${USER_SUMMARY}
+  ${MATCH_CARD}
 `

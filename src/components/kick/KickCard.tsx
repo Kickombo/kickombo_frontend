@@ -14,6 +14,7 @@ import { KickHeader } from './KickHeader'
 import { KickMediaGrid } from './KickMediaGrid'
 import { KickMenu } from './KickMenu'
 import { KickText } from './KickText'
+import { PredictionCard } from '@/components/prediction/PredictionCard'
 import { QuotedKick } from './QuotedKick'
 import { ReactionPills } from './ReactionPills'
 
@@ -69,6 +70,7 @@ export function KickCard({ kick, rekickedBy, focused = false, inThread = false }
           </div>
         )}
         <KickMediaGrid media={kick.media} />
+        <PredictionCard kick={kick} />
         {kick.quoted_kick && <QuotedKick kick={kick.quoted_kick} />}
         <ReactionPills kick={kick} isAuthor={viewerId === kick.author.id} onToggle={(type) => void actions.toggleReaction(type)} />
         <KickActions

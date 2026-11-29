@@ -13,7 +13,7 @@ export const MATCHES: TypedDocumentNode<{ matches: Page<Match> }, { status: Matc
 
 export const MATCH: TypedDocumentNode<{ match: Match | null }, { id: string }> = gql`
   query Match($id: ID!) {
-    match(id: $id) { ...MatchCard events { ...MatchEventFields } }
+    match(id: $id) { ...MatchCard events { ...MatchEventFields } my_prediction { id outcome confidence kick_id } }
   }
   ${MATCH_CARD}
   ${MATCH_EVENT}

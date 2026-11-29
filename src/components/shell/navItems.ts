@@ -14,7 +14,7 @@ export const NAV_ITEMS: NavItem[] = [
   { key: 'matchHub', icon: 'matchHub', href: '/matches' },
   { key: 'notifications', icon: 'notifications', href: null },
   { key: 'messages', icon: 'messages', href: null },
-  { key: 'predictions', icon: 'predictions', href: null },
+  { key: 'predictions', icon: 'predictions', href: '/leaderboard' },
   { key: 'spaces', icon: 'spaces', href: null },
   { key: 'bookmarks', icon: 'bookmarks', href: null },
   { key: 'profile', icon: 'profile', href: null },

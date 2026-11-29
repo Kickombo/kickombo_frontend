@@ -15,6 +15,7 @@ export const typePolicies: TypePolicies = {
       feed: { keyArgs: ['kind'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
       userKicks: { keyArgs: ['user_id'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
       matchThread: { keyArgs: ['match_id'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
+      leaderboard: { keyArgs: ['period'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
       matches: { keyArgs: ['status', 'competition_id', 'team_id'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
       thread: {
         keyArgs: ['id'],
