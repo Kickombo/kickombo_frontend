@@ -58,7 +58,7 @@ Text on the accent is black. Badge rule: **verified** is an accent-filled circle
 
 ## Icons
 
-Line icons, 1.8 stroke (2.4 when the nav item is active), round caps and joins, `currentColor`. The paths are in `src/components/icons/paths.ts`, copied from the concept: home, explore, match hub, notifications, messages, predictions, spaces, bookmarks, profile, more, reply, rekick, like, views, share, bookmark, plus, settings, back, image, board, poll, PDF, match, emoji, schedule, search, send.
+Line icons, 1.8 stroke (2.4 when the nav item is active), round caps and joins, `currentColor`. The paths are in `src/components/icons/paths.ts`, copied from the concept: home, explore, match hub, teams, players, notifications, messages, predictions, banter (the concept's spaces), bookmarks, profile, more, reply, rekick, like, views, share, bookmark, plus, settings, back, image, board, poll, PDF, match, emoji, schedule, search, send.
 
 ## Layout
 
@@ -81,4 +81,4 @@ Header: name (700), verified check, `@handle · time` (`muted`), optional type l
 
 ## What the MVP leaves out (shown as "coming soon" or not shown)
 
-Messages, Spaces, Bookmarks, view counts, Trending, Who to follow, scheduled kicks, PDF reports, and the Match Hub's Stats / Lineups / H2H tabs are in the concept but out of the MVP (backend `mvp-implementation-guide.md`). Navigation keeps their place only where the concept's layout needs it, marked "Soon"; nothing links to a page that doesn't exist.
+Messages, Banter (the concept's Spaces, renamed 2026-11-30), Teams and Players (added to the nav 2026-11-30), Bookmarks, view counts, Trending, Who to follow, scheduled kicks, PDF reports, and the Match Hub's Stats / Lineups / H2H tabs are in the concept but out of the MVP (backend `mvp-implementation-guide.md`). Navigation keeps their place only where the concept's layout needs it, marked "Soon"; nothing links to a page that doesn't exist.

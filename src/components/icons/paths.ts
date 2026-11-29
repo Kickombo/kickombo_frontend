@@ -6,7 +6,11 @@ export const ICON_PATHS = {
   notifications: 'M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',
   messages: 'M4 5h16v11H8l-4 4z',
   predictions: 'M5 20V12M10 20V6M15 20v-9M20 20V9',
-  spaces: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3',
+  banter: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3',
+  // A club crest
+  teams: 'M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6zM9 12l2 2 4-4',
+  // A shirt
+  players: 'M9 3l3 2 3-2 5 3-2 4-2-1v11H8V9L6 10 4 6z',
   bookmarks: 'M6 3h12v18l-6-4-6 4z',
   profile: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
   more: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12h.01M12 12h.01M16 12h.01',
