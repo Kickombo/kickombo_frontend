@@ -28,7 +28,8 @@
     "shared": "Shared",
     "ownHotTake": "Only other people can call your kick a hot take",
     "rekickItem": "Rekick",
-    "undoRekickItem": "Undo rekick"
+    "undoRekickItem": "Undo rekick",
+    "views": "{count, plural, one {# view} other {# views}}"
   },
   "reactions": {
     "AGREE": "Agree",

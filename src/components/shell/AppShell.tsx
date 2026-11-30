@@ -7,6 +7,7 @@ import { RightRail } from './RightRail'
 import { NotificationsLive } from '@/components/notifications/NotificationsLive'
 import { ReportDialog } from '@/components/safety/ReportDialog'
 import { Notice } from '@/components/ui/Notice'
+import { ViewReporter } from '@/components/views/ViewReporter'
 
 interface AppShellProps {
   children: React.ReactNode
@@ -36,6 +37,7 @@ export function AppShell({ children, rail }: AppShellProps) {
       <NotificationsLive />
       <ReportDialog />
       <Notice />
+      <ViewReporter />
     </div>
   )
 }

@@ -51,6 +51,8 @@ export interface Kick extends QuotedKick {
   reactions: { like: number; agree: number; disagree: number; hot_take: number }
   // Decided by the community: 0 none, 1 Hot take, 2 Heating up, 3 On fire
   heat: number
+  // People who saw it, once per person per day
+  view_count: number
   // Set on PREDICTION kicks: the author's pick and its match
   prediction: { id: string; outcome: Outcome; confidence: number; match: Match } | null
   // Set on ANALYSIS kicks: the formation board

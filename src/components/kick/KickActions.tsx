@@ -56,6 +56,9 @@ export function KickActions({ kick, onLike, onRekick, onQuote }: KickActionsProp
         aria-label={t(liked ? 'unlike' : 'like', { count: kick.reactions.like })} className={`${button} hover:text-live-text`}>
         <Count icon="like" value={kick.reactions.like} active={liked} activeClass="text-live-text" />
       </button>
+      <span aria-label={t('views', { count: kick.view_count })} role="img" className={`${button} cursor-default hover:text-muted`}>
+        <Count icon="views" value={kick.view_count} />
+      </span>
       <button type="button" onClick={share} aria-label={t('share')} className={button}>
         <Count icon="share" />
         {done && <span role="status" className="ml-1 text-xs text-accent">{t(done)}</span>}

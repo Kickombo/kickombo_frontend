@@ -19,6 +19,7 @@ import { PredictionCard } from '@/components/prediction/PredictionCard'
 import { QuotedKick } from './QuotedKick'
 import { ReactionPills } from './ReactionPills'
 import { useNotifyErrors } from '@/hooks/useNotifyErrors'
+import { useViewTracking } from '@/hooks/useViewTracking'
 
 interface KickCardProps {
   kick: Kick
@@ -37,6 +38,8 @@ export function KickCard({ kick, rekickedBy, focused = false, inThread = false }
   const actions = useKickActions(kick)
   const openComposer = useComposerStore((state) => state.open)
   const run = useNotifyErrors()
+  // Your own kicks aren't counted, so there's nothing to report for them
+  const seen = useViewTracking<HTMLElement>(kick.id, Boolean(viewerId) && !kick.deleted && viewerId !== kick.author?.id)
 
   if (kick.deleted || !kick.author) {
     return <article className="border-b border-line px-4 py-4 text-muted">{t('deleted')}</article>
@@ -49,7 +52,7 @@ export function KickCard({ kick, rekickedBy, focused = false, inThread = false }
   }
 
   return (
-    <article onClick={open} className={`flex gap-3 border-b border-line px-4 py-3.5 ${focused ? '' : 'cursor-pointer hover:bg-[#080808]'}`}>
+    <article ref={seen} onClick={open} className={`flex gap-3 border-b border-line px-4 py-3.5 ${focused ? '' : 'cursor-pointer hover:bg-[#080808]'}`}>
       <Link href={`/u/${kick.author.username}`} aria-label={kick.author.display_name} className="shrink-0 self-start">
         <Avatar id={kick.author.id} name={kick.author.display_name} url={kick.author.avatar_url} size={42} />
       </Link>
