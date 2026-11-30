@@ -11,6 +11,8 @@ import { AccountMenu } from './AccountMenu'
 import { NAV_ITEMS, navHref } from './navItems'
 import { SoonTag } from './SoonTag'
 import { UnreadBadge } from '@/components/notifications/UnreadBadge'
+import { KickIcon } from '@/components/icons/KickIcon'
+import { useKickPress } from '@/hooks/useKickPress'
 
 // Web left column: wordmark, navigation, the Kick button and the signed-in account
 export function LeftNav() {
@@ -18,6 +20,7 @@ export function LeftNav() {
   const pathname = usePathname()
   const username = useAuthStore((state) => state.user?.username)
   const openComposer = useComposerStore((state) => state.open)
+  const kickPress = useKickPress()
 
   return (
     <nav aria-label={t('primary')} className="sticky top-0 flex h-screen w-[88px] shrink-0 flex-col gap-0.5 overflow-y-auto px-3 py-2 xl:w-[275px] xl:px-4">
@@ -60,13 +63,12 @@ export function LeftNav() {
       <button
         type="button"
         onClick={() => openComposer()}
+        {...kickPress}
         aria-label={t('writeKick')}
-        className="mt-3.5 flex h-[54px] items-center justify-center rounded-full bg-accent text-lg font-extrabold text-black hover:brightness-110"
+        className="kick-trigger mt-3.5 flex h-[54px] shrink-0 items-center justify-center gap-2.5 rounded-full bg-accent text-lg font-extrabold text-black hover:brightness-110"
       >
+        <KickIcon size={26} />
         <span className="hidden xl:inline">{t('kick')}</span>
-        <span className="xl:hidden">
-          <Icon name="plus" size={24} strokeWidth={2.4} />
-        </span>
       </button>
 
       <div className="mt-auto">

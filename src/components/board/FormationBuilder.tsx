@@ -14,6 +14,8 @@ import { usePostFormation } from '@/hooks/usePostFormation'
 import { BuilderPitch } from './BuilderPitch'
 import { ShapePicker } from './ShapePicker'
 import { SlotEditor } from './SlotEditor'
+import { KickIcon } from '@/components/icons/KickIcon'
+import { useKickPress } from '@/hooks/useKickPress'
 
 interface FormationBuilderProps {
   open: boolean
@@ -32,6 +34,7 @@ export function FormationBuilder({ open, initialContent, onClose, onPosted }: Fo
   const { post, posting } = usePostFormation()
   const [content, setContent] = useState(initialContent)
   const [error, setError] = useState('')
+  const kickPress = useKickPress()
 
   // Start from the first shape the server offers
   const first = presets[0]
@@ -66,7 +69,9 @@ export function FormationBuilder({ open, initialContent, onClose, onPosted }: Fo
                 <Icon name="close" size={20} strokeWidth={2} />
               </button>
               <DialogTitle className="flex-1 text-lg font-extrabold">{t('title')}</DialogTitle>
-              <button type="button" onClick={() => void submit()} disabled={!canPost} className="h-9 rounded-full bg-fg px-5 font-extrabold text-black disabled:opacity-55">
+              <button type="button" onClick={() => void submit()} disabled={!canPost} {...kickPress}
+                className="kick-trigger flex h-9 items-center gap-2 rounded-full bg-fg px-5 font-extrabold text-black disabled:opacity-55">
+                <KickIcon size={20} />
                 {posting ? t('posting') : t('post')}
               </button>
             </div>
