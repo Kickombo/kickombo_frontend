@@ -58,7 +58,7 @@ Text on the accent is black. Badge rule: **verified** is an accent-filled circle
 
 ## Icons
 
-**Kick button (2026-11-30, Possible):** our own volley player (`KickIcon`), not the concept's plus: it swings on hover, keyboard focus or press, never on a loop, and stays still for people who ask for less motion. **Rekick** is the one-two pass (two players, the ball between them) and turns once when you rekick. The other action icons stay as in the concept until better sports icons are drawn.
+**Kick button (2026-11-30, Possible):** our own volley player (`KickIcon`), not the concept's plus: it swings on hover, keyboard focus or press, never on a loop, and stays still for people who ask for less motion. **Rekick** keeps the concept's two arrows (a one-two pass icon was tried and turned down) and turns once when you rekick. The other action icons stay as in the concept until better sports icons are drawn.
 
 Line icons, 1.8 stroke (2.4 when the nav item is active), round caps and joins, `currentColor`. The paths are in `src/components/icons/paths.ts`, copied from the concept: home, explore, match hub, teams, players, notifications, messages, predictions, banter (the concept's spaces), bookmarks, profile, more, reply, rekick, like, views, share, bookmark, plus, settings, back, image, board, poll, PDF, match, emoji, schedule, search, send.
 
