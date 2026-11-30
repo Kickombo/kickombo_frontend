@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useAuthStore } from '@/stores/authStore'
 import { Icon } from '@/components/icons/Icon'
-import { KMark } from '@/components/ui/KMark'
+import { KickMark } from '@/components/ui/KickMark'
 import { useComposerStore } from '@/stores/composerStore'
 import { AccountMenu } from './AccountMenu'
 import { NAV_ITEMS, navHref } from './navItems'
@@ -24,8 +24,8 @@ export function LeftNav() {
 
   return (
     <nav aria-label={t('primary')} className="sticky top-0 flex h-screen w-[88px] shrink-0 flex-col gap-0.5 overflow-y-auto px-3 py-2 xl:w-[275px] xl:px-4">
-      <Link href="/home" aria-label={t('homeLink')} className="mb-1.5 flex items-center gap-2.5 px-3 py-2.5 text-fg hover:text-fg">
-        <KMark size={40} />
+      <Link href="/home" aria-label={t('homeLink')} className="kick-trigger mb-1.5 flex items-center gap-2.5 px-3 py-2.5 text-fg hover:text-fg">
+        <KickMark size={40} />
         <span className="hidden font-display text-[26px] font-extrabold xl:inline">{t('brand')}</span>
       </Link>
 

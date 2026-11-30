@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl'
 import { Icon } from '@/components/icons/Icon'
 import { Avatar } from '@/components/ui/Avatar'
-import { KMark } from '@/components/ui/KMark'
+import { KickMark } from '@/components/ui/KickMark'
 import { useSignOut } from '@/hooks/useSignOut'
 import { useMyProfile } from '@/hooks/useProfile'
 import { useAuthStore } from '@/stores/authStore'
@@ -24,7 +24,7 @@ export function MobileHeader() {
       ) : (
         <span className="w-[34px]" />
       )}
-      <KMark size={34} />
+      <KickMark size={34} />
       <button type="button" disabled aria-label={t('feedSettings')} className="flex h-[34px] w-[34px] items-center justify-center text-muted">
         <Icon name="settings" />
       </button>
