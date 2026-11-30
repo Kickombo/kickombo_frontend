@@ -3,5 +3,16 @@
     "title": "You're offline",
     "body": "Kickombo needs a connection to load kicks and live scores. Check your Wi-Fi or mobile data.",
     "retry": "Try again"
+  },
+  "update": {
+    "ready": "A new version of Kickombo is ready.",
+    "reload": "Reload"
+  },
+  "install": {
+    "menu": "Install app",
+    "iosTitle": "Add Kickombo to your Home Screen",
+    "iosStep1": "Tap the Share button at the bottom of Safari (the square with an arrow).",
+    "iosStep2": "Scroll down and tap Add to Home Screen, then Add.",
+    "close": "Close"
   }
 }
