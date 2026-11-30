@@ -3,11 +3,13 @@
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { useFollow } from '@/hooks/useFollow'
+import { useNotifyErrors } from '@/hooks/useNotifyErrors'
 
 // Follow, or Following (Unfollow on hover), as on X
 export function FollowButton({ userId, following, size = 'md' }: { userId: string; following: boolean; size?: 'sm' | 'md' }) {
   const t = useTranslations('profile')
   const { toggle, busy } = useFollow()
+  const run = useNotifyErrors()
   const [hover, setHover] = useState(false)
   const height = size === 'sm' ? 'h-[34px] px-4 text-sm' : 'h-9 px-4'
 
@@ -17,7 +19,7 @@ export function FollowButton({ userId, following, size = 'md' }: { userId: strin
       disabled={busy}
       onClick={(e) => {
         e.preventDefault()
-        void toggle(userId, following)
+        run(toggle(userId, following))
       }}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}

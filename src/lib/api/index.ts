@@ -3,11 +3,13 @@ import { ApiClient, TokenSource } from './ApiClient'
 import { AccountApi } from './AccountApi'
 import { AuthApi } from './AuthApi'
 import { MediaApi } from './MediaApi'
+import { ReportApi } from './ReportApi'
 
 export { ApiClient } from './ApiClient'
 export type { ApiSuccess, TokenSource } from './ApiClient'
 export { ApiError } from './ApiError'
 export type { AuthSession, AuthTokens, RegisterInput } from './AuthApi'
+export type { ReportReason, ReportTarget } from './ReportApi'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5500'
 
@@ -27,3 +29,4 @@ const tokens: TokenSource = {
 export const apiClient = new ApiClient(API_URL, tokens)
 export const accountApi = new AccountApi(apiClient)
 export const mediaApi = new MediaApi(apiClient)
+export const reportApi = new ReportApi(apiClient)

@@ -18,6 +18,7 @@ import { FormationBoardView } from '@/components/board/FormationBoardView'
 import { PredictionCard } from '@/components/prediction/PredictionCard'
 import { QuotedKick } from './QuotedKick'
 import { ReactionPills } from './ReactionPills'
+import { useNotifyErrors } from '@/hooks/useNotifyErrors'
 
 interface KickCardProps {
   kick: Kick
@@ -35,6 +36,7 @@ export function KickCard({ kick, rekickedBy, focused = false, inThread = false }
   const viewerId = useAuthStore((state) => state.user?.id)
   const actions = useKickActions(kick)
   const openComposer = useComposerStore((state) => state.open)
+  const run = useNotifyErrors()
 
   if (kick.deleted || !kick.author) {
     return <article className="border-b border-line px-4 py-4 text-muted">{t('deleted')}</article>
@@ -60,7 +62,7 @@ export function KickCard({ kick, rekickedBy, focused = false, inThread = false }
         )}
         <div className="flex items-start">
           <KickHeader author={kick.author} createdAt={kick.created_at} type={kick.type} heat={kick.heat} />
-          {viewerId === kick.author.id && <KickMenu onDelete={() => void actions.remove()} />}
+          {viewerId && <KickMenu kickId={kick.id} author={kick.author} isMine={viewerId === kick.author.id} onDelete={() => run(actions.remove())} />}
         </div>
         {kick.reply_to_id && !focused && !inThread && (
           <Link href={`/kick/${kick.reply_to_id}`} className="text-[13px] text-muted hover:text-accent">
@@ -76,11 +78,11 @@ export function KickCard({ kick, rekickedBy, focused = false, inThread = false }
         <PredictionCard kick={kick} />
         {kick.board && <FormationBoardView board={kick.board} />}
         {kick.quoted_kick && <QuotedKick kick={kick.quoted_kick} />}
-        <ReactionPills kick={kick} isAuthor={viewerId === kick.author.id} onToggle={(type) => void actions.toggleReaction(type)} />
+        <ReactionPills kick={kick} isAuthor={viewerId === kick.author.id} onToggle={(type) => run(actions.toggleReaction(type))} />
         <KickActions
           kick={kick}
-          onLike={() => void actions.toggleReaction('LIKE')}
-          onRekick={() => void actions.toggleRekick()}
+          onLike={() => run(actions.toggleReaction('LIKE'))}
+          onRekick={() => run(actions.toggleRekick())}
           onQuote={() => openComposer(kick)}
         />
       </div>

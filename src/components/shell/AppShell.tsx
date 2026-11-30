@@ -5,6 +5,8 @@ import { LeftNav } from './LeftNav'
 import { MobileHeader } from './MobileHeader'
 import { RightRail } from './RightRail'
 import { NotificationsLive } from '@/components/notifications/NotificationsLive'
+import { ReportDialog } from '@/components/safety/ReportDialog'
+import { Notice } from '@/components/ui/Notice'
 
 interface AppShellProps {
   children: React.ReactNode
@@ -32,6 +34,8 @@ export function AppShell({ children, rail }: AppShellProps) {
       <BottomTabs />
       <ComposerModal />
       <NotificationsLive />
+      <ReportDialog />
+      <Notice />
     </div>
   )
 }
