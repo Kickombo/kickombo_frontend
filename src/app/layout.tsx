@@ -18,6 +18,10 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t('description'),
     keywords: t('keywords'),
     authors: [{ name: brand }],
+    // Added to an iPhone's home screen: opens full screen, titled Kickombo (plan 0003, A1)
+    appleWebApp: { capable: true, title: brand, statusBarStyle: 'black-translucent' },
+    // Older iPhones only read Apple's own name for "open full screen"
+    other: { 'apple-mobile-web-app-capable': 'yes' },
   }
 }
 

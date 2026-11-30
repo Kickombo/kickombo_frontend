@@ -1,3 +1,4 @@
+import app from './app.json'
 import auth from './auth.json'
 import badges from './badges.json'
 import common from './common.json'
@@ -17,6 +18,6 @@ import shell from './shell.json'
 import thread from './thread.json'
 
 // The source catalogue: every other locale must provide the same keys
-const en = { common, metadata, home, auth, badges, errors, shell, feed, kick, composer, thread, match, prediction, profile, board, notifications, safety }
+const en = { common, metadata, home, auth, badges, errors, shell, feed, kick, composer, thread, match, prediction, profile, board, notifications, safety, app }
 
 export default en

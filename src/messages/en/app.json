@@ -1,0 +1,7 @@
+{
+  "offline": {
+    "title": "You're offline",
+    "body": "Kickombo needs a connection to load kicks and live scores. Check your Wi-Fi or mobile data.",
+    "retry": "Try again"
+  }
+}
