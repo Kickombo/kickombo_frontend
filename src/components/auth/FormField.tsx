@@ -12,7 +12,7 @@ interface FormFieldProps {
 export function FormField({ id, label, type, value, placeholder, onChange, autoComplete }: FormFieldProps) {
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-gray-700 mb-2">
+      <label htmlFor={id} className="mb-2 block text-sm font-semibold text-fg">
         {label}
       </label>
       <input

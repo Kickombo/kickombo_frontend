@@ -1,0 +1,73 @@
+'use client'
+
+import { useState } from 'react'
+import { useTranslations } from 'next-intl'
+import { FormError } from '@/components/auth/FormError'
+import { Avatar } from '@/components/ui/Avatar'
+import { useAttachments } from '@/hooks/useAttachments'
+import { useErrorMessage } from '@/hooks/useErrorMessage'
+import { usePostKick } from '@/hooks/usePostKick'
+import { useAuthStore } from '@/stores/authStore'
+import { AttachmentStrip } from './AttachmentStrip'
+import { ComposerToolbar } from './ComposerToolbar'
+
+interface ComposerProps {
+  replyToId?: string
+  autoFocus?: boolean
+  onPosted?: () => void
+}
+
+// Write a kick or a reply: text plus photos or a video (concept: the composer at the top of the web feed)
+export function Composer({ replyToId, autoFocus, onPosted }: ComposerProps) {
+  const t = useTranslations('composer')
+  const errorMessage = useErrorMessage()
+  const user = useAuthStore((state) => state.user)
+  const files = useAttachments()
+  const { post, posting } = usePostKick()
+  const [content, setContent] = useState('')
+  const [error, setError] = useState('')
+  if (!user) return null
+
+  const canPost = (content.trim() || files.mediaIds.length) && !files.uploading && !files.failed && !posting
+
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault()
+    setError('')
+    try {
+      await post({ content, media_ids: files.mediaIds, ...(replyToId && { reply_to_id: replyToId }) })
+      setContent('')
+      files.clear()
+      onPosted?.()
+    } catch (err) {
+      setError(errorMessage(err))
+    }
+  }
+
+  return (
+    <form onSubmit={submit} className="flex gap-3 border-b border-line p-4">
+      <Avatar id={user.id} name={user.display_name || user.username} url={user.profile?.avatar_url} size={42} />
+      <div className="flex min-w-0 flex-1 flex-col gap-3.5">
+        <label className="block">
+          <span className="sr-only">{t('label')}</span>
+          <textarea
+            value={content}
+            onChange={(event) => setContent(event.target.value)}
+            placeholder={t(replyToId ? 'replyPlaceholder' : 'placeholder')}
+            autoFocus={autoFocus}
+            rows={content.split('\n').length > 1 ? 4 : 1}
+            className="w-full resize-none bg-transparent py-2 text-[21px] text-fg outline-none placeholder:text-muted"
+          />
+        </label>
+        <FormError message={error || (files.failed ? errorMessage(files.failed.error) : '')} />
+        <AttachmentStrip items={files.items} onRemove={files.remove} />
+        <div className="flex items-center justify-between border-t border-line pt-3">
+          <ComposerToolbar onFiles={files.add} />
+          <button type="submit" disabled={!canPost}
+            className="h-[38px] rounded-full bg-fg px-5 font-extrabold text-black disabled:opacity-55">
+            {posting ? t('posting') : t(replyToId ? 'reply' : 'post')}
+          </button>
+        </div>
+      </div>
+    </form>
+  )
+}

@@ -2,6 +2,7 @@ import { TokenRefresher, authStoreTokens } from '@/lib/auth'
 import { ApiClient, TokenSource } from './ApiClient'
 import { AccountApi } from './AccountApi'
 import { AuthApi } from './AuthApi'
+import { MediaApi } from './MediaApi'
 
 export { ApiClient } from './ApiClient'
 export type { ApiSuccess, TokenSource } from './ApiClient'
@@ -25,3 +26,4 @@ const tokens: TokenSource = {
 }
 export const apiClient = new ApiClient(API_URL, tokens)
 export const accountApi = new AccountApi(apiClient)
+export const mediaApi = new MediaApi(apiClient)

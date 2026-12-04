@@ -1,0 +1,36 @@
+{
+  "time": {
+    "now": "now",
+    "minutes": "{count}m",
+    "hours": "{count}h",
+    "days": "{count}d"
+  },
+  "handle": "@{username}",
+  "rekickedBy": "{name} Rekicked",
+  "types": {
+    "ANALYSIS": "ANALYSIS",
+    "PREDICTION": "PREDICTION"
+  },
+  "deleted": "This kick was deleted.",
+  "replyingTo": "Replying to a kick",
+  "actions": {
+    "reply": "Reply, {count} replies",
+    "rekick": "Rekick, {count} rekicks",
+    "undoRekick": "Undo rekick, {count} rekicks",
+    "like": "Like, {count} likes",
+    "unlike": "Remove like, {count} likes",
+    "share": "Copy link to this kick",
+    "copied": "Link copied",
+    "more": "More options",
+    "delete": "Delete kick"
+  },
+  "reactions": {
+    "AGREE": "Agree",
+    "DISAGREE": "Disagree",
+    "HOT_TAKE": "Hot take"
+  },
+  "media": {
+    "image": "Photo {index} of {count}",
+    "video": "Video"
+  }
+}

@@ -1,50 +1,73 @@
 @import "tailwindcss";
-/* Tailwind 4 reads the legacy JS config (soccer-* colours, animations) through @config */
-@config "../../tailwind.config.ts";
+
+/* Design tokens from the UI concept (docs/design/0001_ui_design_system.md). Use these, never hex values */
+@theme {
+  --color-ink: #000000;
+  --color-surface: #0b0d0f;
+  --color-raised: #16181c;
+  --color-line: #2f3336;
+  --color-line-strong: #536471;
+  --color-fg: #e7e9ea;
+  --color-fg-soft: #c4c8cc;
+  --color-muted: #8b9096;
+  --color-accent: #2ee07f;
+  --color-accent-hover: #7cf0b0;
+  --color-accent-deep: #12291d;
+  --color-live: #f4212e;
+  --color-live-strong: #c81e2a;
+  --color-live-text: #ff6b74;
+  --color-amber: #ffb547;
+  --color-info: #8fb8ff;
+  --color-hot: #ff8a3d;
+  --color-pitch: #0e3b27;
+  --color-premium: #f5a524;
+
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-barlow), "Arial Narrow", sans-serif;
+}
 
 @layer base {
   html {
     scroll-behavior: smooth;
   }
-  
+
+  html {
+    color-scheme: dark;
+  }
+
   body {
-    @apply bg-gray-50 text-gray-900;
+    @apply bg-ink font-sans text-fg;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  a {
+    color: var(--color-accent);
+  }
+
+  a:hover {
+    color: var(--color-accent-hover);
+  }
+
+  /* Keep browser-autofilled fields dark instead of the browser's own colours */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--color-fg);
+    box-shadow: 0 0 0 1000px var(--color-raised) inset;
+    caret-color: var(--color-fg);
   }
 }
 
 @layer components {
+  /* The concept's primary pill: accent fill, black heavy text */
   .btn-primary {
-    @apply bg-soccer-green text-white px-4 py-2 rounded-lg font-semibold hover:bg-green-600 transition-colors;
+    @apply rounded-full bg-accent px-5 py-2 font-extrabold text-black transition hover:brightness-110;
   }
-  
-  .btn-secondary {
-    @apply bg-white text-soccer-green border border-soccer-green px-4 py-2 rounded-lg font-semibold hover:bg-soccer-green hover:text-white transition-colors;
-  }
-  
-  .card {
-    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6;
-  }
-  
+
+  /* Dark input with a hairline border; accent ring on focus */
   .input-field {
-    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-soccer-green focus:border-transparent;
-  }
-  
-  .match-card {
-    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-4 hover:shadow-md transition-shadow;
-  }
-  
-  .kick-card {
-    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-4 hover:shadow-md transition-shadow;
+    @apply w-full rounded-xl border border-line bg-raised px-4 py-3 text-fg placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent;
   }
 }
 
-@layer utilities {
-  .text-gradient {
-    @apply bg-gradient-to-r from-soccer-green to-soccer-blue bg-clip-text text-transparent;
-  }
-  
-  .bg-soccer-pattern {
-    background-image: radial-gradient(circle at 1px 1px, rgba(34, 197, 94, 0.1) 1px, transparent 0);
-    background-size: 20px 20px;
-  }
-}

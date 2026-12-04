@@ -90,7 +90,7 @@ export default function ForgotPasswordPage() {
 
       {step !== 'done' && (
         <div className="mt-6 text-center">
-          <Link href="/login" className="text-soccer-green hover:underline text-sm">
+          <Link href="/login" className="text-accent hover:text-accent-hover text-sm">
             {t('forgotPassword.backToLogin')}
           </Link>
         </div>
