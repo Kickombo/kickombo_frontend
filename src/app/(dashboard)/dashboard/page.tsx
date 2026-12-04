@@ -7,6 +7,7 @@ import { DashboardHeader } from '@/components/dashboard/DashboardHeader'
 import { KickCard } from '@/components/dashboard/KickCard'
 import { KickComposer } from '@/components/dashboard/KickComposer'
 import { ProfileCard } from '@/components/dashboard/ProfileCard'
+import { useAuthReady } from '@/hooks/useAuthReady'
 import { SAMPLE_KICKS } from '@/mocks/sampleKicks'
 import { useAuthStore } from '@/stores/authStore'
 
@@ -14,10 +15,11 @@ export default function DashboardPage() {
   const t = useTranslations('common')
   const { user, isAuthenticated } = useAuthStore()
   const router = useRouter()
+  const authReady = useAuthReady()
 
   useEffect(() => {
-    if (!isAuthenticated) router.push('/login')
-  }, [isAuthenticated, router])
+    if (authReady && !isAuthenticated) router.push('/login')
+  }, [authReady, isAuthenticated, router])
 
   if (!isAuthenticated || !user) {
     return (

@@ -27,8 +27,8 @@ export default function LoginPage() {
     setError('')
 
     try {
-      const { user, token } = await authApi.login(formData.email, formData.password)
-      login(user, token)
+      const { user, ...tokens } = await authApi.login(formData.email, formData.password)
+      login(user, tokens)
       router.push('/dashboard')
     } catch (err) {
       setError(errorMessage(err))
@@ -66,6 +66,11 @@ export default function LoginPage() {
         >
           {isLoading ? t('login.submitting') : t('login.submit')}
         </button>
+        <div className="text-right">
+          <Link href="/forgot-password" className="text-sm text-soccer-green hover:underline">
+            {t('login.forgotPassword')}
+          </Link>
+        </div>
       </form>
 
       <div className="mt-6 text-center">

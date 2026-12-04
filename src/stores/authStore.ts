@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import type { AuthTokens } from '@/lib/api/AuthApi'
 import type { Membership } from '@/types/membership'
 
 export interface User extends Membership {
@@ -18,10 +19,13 @@ export interface User extends Membership {
 
 interface AuthState {
   user: User | null
-  token: string | null
+  token: string | null // access token
+  tokenExpiresAt: string | null
+  refreshToken: string | null
   isAuthenticated: boolean
   isLoading: boolean
-  login: (user: User, token: string) => void
+  login: (user: User, tokens: AuthTokens) => void
+  setTokens: (tokens: AuthTokens) => void
   logout: () => void
   setLoading: (loading: boolean) => void
   updateUser: (user: Partial<User>) => void
@@ -32,19 +36,30 @@ export const useAuthStore = create<AuthState>()(
     (set, get) => ({
       user: null,
       token: null,
+      tokenExpiresAt: null,
+      refreshToken: null,
       isAuthenticated: false,
       isLoading: false,
-      login: (user, token) => set({ 
-        user, 
-        token, 
+      login: (user, tokens) => set({
+        user,
+        token: tokens.access_token,
+        tokenExpiresAt: tokens.access_token_expires_at,
+        refreshToken: tokens.refresh_token,
         isAuthenticated: true,
-        isLoading: false 
+        isLoading: false,
       }),
-      logout: () => set({ 
-        user: null, 
-        token: null, 
+      setTokens: (tokens) => set({
+        token: tokens.access_token,
+        tokenExpiresAt: tokens.access_token_expires_at,
+        refreshToken: tokens.refresh_token,
+      }),
+      logout: () => set({
+        user: null,
+        token: null,
+        tokenExpiresAt: null,
+        refreshToken: null,
         isAuthenticated: false,
-        isLoading: false 
+        isLoading: false,
       }),
       setLoading: (loading) => set({ isLoading: loading }),
       updateUser: (userData) => {
@@ -58,8 +73,10 @@ export const useAuthStore = create<AuthState>()(
       name: 'auth-storage',
       partialize: (state) => ({ 
         user: state.user, 
-        token: state.token, 
-        isAuthenticated: state.isAuthenticated 
+        token: state.token,
+        tokenExpiresAt: state.tokenExpiresAt,
+        refreshToken: state.refreshToken,
+        isAuthenticated: state.isAuthenticated,
       }),
     }
   )

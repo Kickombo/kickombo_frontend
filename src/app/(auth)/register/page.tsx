@@ -12,7 +12,8 @@ import { authApi } from '@/lib/api'
 import { AppError } from '@/lib/errors/AppError'
 import { useAuthStore } from '@/stores/authStore'
 
-const MIN_PASSWORD_LENGTH = 6
+// Matches the backend rule (accounts module, AccountRules)
+const MIN_PASSWORD_LENGTH = 8
 
 export default function RegisterPage() {
   const t = useTranslations('auth')
@@ -43,13 +44,13 @@ export default function RegisterPage() {
 
     try {
       validate()
-      const { user, token } = await authApi.register({
+      const { user, ...tokens } = await authApi.register({
         email: formData.email,
         username: formData.username,
         password: formData.password,
       })
-      login(user, token)
-      router.push('/dashboard')
+      login(user, tokens)
+      router.push('/verify-email')
     } catch (err) {
       setError(errorMessage(err))
     } finally {
