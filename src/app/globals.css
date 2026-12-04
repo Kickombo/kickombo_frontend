@@ -71,3 +71,19 @@
   }
 }
 
+
+/* The Kick icon's swing: the leg comes through from the hip, the ball flies off, the arcs trail it.
+   Plays on hover, keyboard focus or press, never on a loop; off when the device asks for less motion */
+.kick-icon .kick-leg { transform-origin: 7.6px 12.5px; }
+.kick-icon .kick-arc { opacity: 0.65; }
+@media (prefers-reduced-motion: no-preference) {
+  .kick-trigger:hover .kick-leg, .kick-trigger:focus-visible .kick-leg, .kick-trigger[data-kicking] .kick-leg { animation: kick-swing 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) both; }
+  .kick-trigger:hover .kick-ball, .kick-trigger:focus-visible .kick-ball, .kick-trigger[data-kicking] .kick-ball { animation: kick-fly 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) both; }
+  .kick-trigger:hover .kick-arc, .kick-trigger:focus-visible .kick-arc, .kick-trigger[data-kicking] .kick-arc { animation: kick-arcs 0.9s ease-out both; }
+  /* Rekick: the pass turns once when you rekick */
+  .rekick-turn { animation: rekick-turn 0.6s cubic-bezier(0.3, 0.7, 0.2, 1) both; transform-origin: center; }
+}
+@keyframes kick-swing { 0% { transform: rotate(75deg); } 45% { transform: rotate(-8deg); } 65%, 100% { transform: rotate(0); } }
+@keyframes kick-fly { 0%, 30% { transform: translate(-5px, 3px) scale(0.8); opacity: 0; } 45% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes kick-arcs { 0%, 35% { opacity: 0; } 100% { opacity: 0.65; } }
+@keyframes rekick-turn { from { transform: rotate(-180deg); } to { transform: rotate(0); } }

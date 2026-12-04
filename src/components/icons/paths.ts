@@ -15,6 +15,7 @@ export const ICON_PATHS = {
   profile: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
   more: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12h.01M12 12h.01M16 12h.01',
   reply: 'M4 5h16v11H8l-4 4z',
+  // The concept's two arrows, until a better sports icon is drawn (Possible, 2026-11-30)
   rekick: 'M17 2l3 3-3 3M20 5H8a4 4 0 0 0-4 4v1M7 22l-3-3 3-3M4 19h12a4 4 0 0 0 4-4v-1',
   like: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
   views: 'M5 20V12M10 20V6M15 20v-9M20 20V9',

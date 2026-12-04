@@ -1,19 +1,18 @@
 'use client'
 
-import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
+import { Menu, MenuButton, MenuItems } from '@headlessui/react'
 import { useTranslations } from 'next-intl'
 import { DotsIcon } from '@/components/icons/DotsIcon'
 import { Avatar } from '@/components/ui/Avatar'
-import { useSignOut } from '@/hooks/useSignOut'
 import { useMyProfile } from '@/hooks/useProfile'
 import { useAuthStore } from '@/stores/authStore'
+import { AccountMenuItems } from './AccountMenuItems'
 
-// The signed-in person at the bottom of the web nav, with Sign out
+// The signed-in person at the bottom of the web nav, with Install app and Sign out
 export function AccountMenu() {
   const t = useTranslations('shell')
   const user = useAuthStore((state) => state.user)
   const myProfile = useMyProfile()
-  const signOut = useSignOut()
   if (!user) return null
 
   return (
@@ -35,11 +34,7 @@ export function AccountMenu() {
         anchor="top start"
         className="z-50 w-64 rounded-2xl border border-line bg-ink p-1 shadow-[0_0_15px_rgba(255,255,255,0.15)] focus:outline-none"
       >
-        <MenuItem>
-          <button type="button" onClick={signOut} className="w-full rounded-xl px-4 py-3 text-left font-bold data-[focus]:bg-raised">
-            {t('signOut', { username: user.username })}
-          </button>
-        </MenuItem>
+        <AccountMenuItems username={user.username} />
       </MenuItems>
     </Menu>
   )

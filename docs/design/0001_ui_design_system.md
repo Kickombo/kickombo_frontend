@@ -44,7 +44,7 @@ Text on the accent is black. Badge rule: **verified** is an accent-filled circle
 | Section titles (right rail) | Figtree | 20px / 800 |
 | Nav items (web) | Figtree | 20px; 800 when active, 400 otherwise |
 | Composer input | Figtree | 21px / 400 |
-| Wordmark "Kickombo", "K" mark | Barlow Condensed | 26px / 800 |
+| Wordmark "Kickombo" | Barlow Condensed | 26px / 800 |
 | Scores, minutes, credibility numbers, player numbers | Barlow Condensed | 17–52px / 700–800 |
 
 ## Shapes and spacing
@@ -58,17 +58,19 @@ Text on the accent is black. Badge rule: **verified** is an accent-filled circle
 
 ## Icons
 
+**Kick button (2026-11-30, Possible):** our own volley player (`KickIcon`), not the concept's plus: it swings on hover, keyboard focus or press, never on a loop, and stays still for people who ask for less motion. **Rekick** keeps the concept's two arrows (a one-two pass icon was tried and turned down) and turns once when you rekick. The other action icons stay as in the concept until better sports icons are drawn.
+
 Line icons, 1.8 stroke (2.4 when the nav item is active), round caps and joins, `currentColor`. The paths are in `src/components/icons/paths.ts`, copied from the concept: home, explore, match hub, teams, players, notifications, messages, predictions, banter (the concept's spaces), bookmarks, profile, more, reply, rekick, like, views, share, bookmark, plus, settings, back, image, board, poll, PDF, match, emoji, schedule, search, send.
 
 ## Layout
 
 **Web (wide screens):** three columns, `max-width` 1280px, centred.
-- **Left nav** (240–275px): "K" mark + wordmark, nav items (icon + label, badges for LIVE and unread counts), a full-width accent "Kick" button, the signed-in account at the bottom.
+- **Left nav** (240–275px): logo mark (the volley player on accent; it replaced the concept's "K" on 2026-11-30) + wordmark, nav items (icon + label, badges for LIVE and unread counts), a full-width accent "Kick" button, the signed-in account at the bottom.
 - **Main** (up to 600px): `line` borders left and right; feed tabs (For you / Following / Live now), composer, "Show N new Kicks" bar, kick rows.
 - **Right rail** (320–390px): search, Live now, Predict & climb, Trending, Who to follow.
 
 **Phone:** one column.
-- Header: your avatar, the "K" mark centred, feed settings.
+- Header: your avatar, the logo mark centred, feed settings.
 - Feed tabs, then a strip of live score cards.
 - Floating accent "+" button (58px) bottom right to write a kick.
 - Bottom tab bar (74px): Home, Explore, Match Hub, Notifications, Profile; a small accent dot for news.

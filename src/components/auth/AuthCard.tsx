@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { KMark } from '@/components/ui/KMark'
+import { KickMark } from '@/components/ui/KickMark'
 
 interface AuthCardProps {
   title: string
@@ -16,8 +16,8 @@ export function AuthCard({ title, subtitle, children }: AuthCardProps) {
     <div className="flex min-h-screen items-center justify-center bg-ink p-4 text-fg">
       <div className="w-full max-w-md rounded-2xl border border-line bg-ink p-8 sm:p-10">
         <div className="mb-8 text-center">
-          <div className="mb-6 flex justify-center">
-            <KMark size={44} />
+          <div className="kick-trigger mb-6 flex justify-center">
+            <KickMark size={44} />
           </div>
           <h1 className="mb-2 text-[28px] font-extrabold leading-tight">{title}</h1>
           <p className="text-muted">{subtitle}</p>

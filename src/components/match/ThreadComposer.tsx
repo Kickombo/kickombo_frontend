@@ -3,16 +3,18 @@
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { FormError } from '@/components/auth/FormError'
-import { Icon } from '@/components/icons/Icon'
 import { Avatar } from '@/components/ui/Avatar'
 import { useErrorMessage } from '@/hooks/useErrorMessage'
 import { usePostKick } from '@/hooks/usePostKick'
 import { useMyProfile } from '@/hooks/useProfile'
 import { useAuthStore } from '@/stores/authStore'
+import { KickIcon } from '@/components/icons/KickIcon'
+import { useKickPress } from '@/hooks/useKickPress'
 
 // The one-line "Kick into the live thread…" box at the bottom of the Match Hub
 export function ThreadComposer({ matchId }: { matchId: string }) {
   const t = useTranslations('match.thread')
+  const kickPress = useKickPress()
   const errorMessage = useErrorMessage()
   const user = useAuthStore((state) => state.user)
   const myProfile = useMyProfile()
@@ -47,9 +49,9 @@ export function ThreadComposer({ matchId }: { matchId: string }) {
             className="h-10 min-w-0 flex-1 rounded-full border border-line bg-raised px-3.5 text-sm text-fg outline-none placeholder:text-muted focus:border-accent"
           />
         </label>
-        <button type="submit" disabled={posting || !content.trim()} aria-label={t('send')}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-black disabled:opacity-50">
-          <Icon name="send" size={18} strokeWidth={2.2} />
+        <button type="submit" disabled={posting || !content.trim()} aria-label={t('send')} {...kickPress}
+          className="kick-trigger flex h-10 w-10 items-center justify-center rounded-full bg-accent text-black disabled:opacity-50">
+          <KickIcon size={22} />
         </button>
       </div>
     </form>

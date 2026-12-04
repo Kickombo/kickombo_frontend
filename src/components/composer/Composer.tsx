@@ -14,6 +14,8 @@ import { QuotedKick } from '@/components/kick/QuotedKick'
 import type { QuotedKick as Quoted } from '@/types/kick'
 import { AttachmentStrip } from './AttachmentStrip'
 import { ComposerToolbar } from './ComposerToolbar'
+import { KickIcon } from '@/components/icons/KickIcon'
+import { useKickPress } from '@/hooks/useKickPress'
 
 interface ComposerProps {
   replyToId?: string
@@ -33,6 +35,7 @@ export function Composer({ replyToId, quoting, autoFocus, onPosted }: ComposerPr
   const [content, setContent] = useState('')
   const [error, setError] = useState('')
   const [building, setBuilding] = useState(false)
+  const kickPress = useKickPress()
   if (!user) return null
 
   // A quote can stand without text of its own
@@ -79,8 +82,9 @@ export function Composer({ replyToId, quoting, autoFocus, onPosted }: ComposerPr
         <div className="flex items-center justify-between border-t border-line pt-3">
           {/* Boards are their own posts: not in replies or quotes (decision F6) */}
           <ComposerToolbar onFiles={files.add} onBoard={replyToId || quoting ? undefined : () => setBuilding(true)} />
-          <button type="submit" disabled={!canPost}
-            className="h-[38px] rounded-full bg-fg px-5 font-extrabold text-black disabled:opacity-55">
+          <button type="submit" disabled={!canPost} {...kickPress}
+            className="kick-trigger flex h-[38px] items-center gap-2 rounded-full bg-fg px-5 font-extrabold text-black disabled:opacity-55">
+            {!replyToId && <KickIcon size={20} />}
             {posting ? t('posting') : t(replyToId ? 'reply' : 'post')}
           </button>
         </div>

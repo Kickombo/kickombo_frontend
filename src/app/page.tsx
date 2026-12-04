@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { Icon } from '@/components/icons/Icon'
 import type { IconName } from '@/components/icons/paths'
-import { KMark } from '@/components/ui/KMark'
+import { KickMark } from '@/components/ui/KickMark'
 
 const FEATURES: { key: 'kicks' | 'predictions' | 'live'; icon: IconName }[] = [
   { key: 'kicks', icon: 'reply' },
@@ -18,8 +18,9 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-ink text-fg">
       <div className="mx-auto grid min-h-screen max-w-[1280px] items-center gap-12 px-6 py-12 lg:grid-cols-2">
-        <div className="flex justify-center lg:justify-center">
-          <KMark size={220} />
+        {/* Hover the big mark and the player takes the shot */}
+        <div className="kick-trigger flex justify-center lg:justify-center">
+          <KickMark size={220} />
         </div>
 
         <div>

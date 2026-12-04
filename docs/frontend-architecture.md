@@ -37,7 +37,7 @@ src/
 │   ├── kick/                 # KickCard and its parts (media, quote, reactions, actions)
 │   ├── feed/                 # FeedList, LoadMore (endless scrolling)
 │   ├── composer/             # Composer, upload strip, toolbar, dialog
-│   └── icons/, ui/           # Line icons from the concept, Avatar, KMark, Spinner
+│   └── icons/, ui/           # Line icons from the concept, the Kick icon, Avatar, KickMark (the logo mark), Spinner
 ├── graphql/                  # Typed GraphQL documents: kicks/, feeds/, subscriptions/
 ├── hooks/                    # useFeed, useThread, useKickActions, useAttachments, usePostKick, useRequireAuth, ...
 ├── i18n/                     # Locale config, per-request config, typed AppConfig
