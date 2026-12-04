@@ -11,7 +11,7 @@ const PROFILE_FIELDS = gql`
     id username display_name bio location website avatar_url cover_url joined_at
     verification is_verified is_premium
     favourite_teams { id name short_code primary_color logo_url }
-    followers_count following_count followed_by_viewer is_me
+    followers_count following_count followed_by_viewer blocked_by_viewer muted_by_viewer is_me
     prediction_stats { credibility_score is_new accuracy season_rank }
   }
 `

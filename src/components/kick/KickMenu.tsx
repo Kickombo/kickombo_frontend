@@ -1,24 +1,39 @@
 'use client'
 
-import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { useTranslations } from 'next-intl'
-import { DotsIcon } from '@/components/icons/DotsIcon'
+import { MenuAction } from '@/components/safety/MenuAction'
+import { MoreMenu } from '@/components/safety/MoreMenu'
+import { useNotifyErrors } from '@/hooks/useNotifyErrors'
+import { useSafetyActions } from '@/hooks/useSafetyActions'
+import { useReportStore } from '@/stores/reportStore'
+import type { UserSummary } from '@/types/kick'
 
-// The "…" menu on your own kicks
-export function KickMenu({ onDelete }: { onDelete: () => void }) {
+interface KickMenuProps {
+  kickId: string
+  author: UserSummary
+  isMine: boolean
+  onDelete: () => void
+}
+
+// The "…" on a kick: Delete on yours; Mute, Block and Report on everyone else's (backend guide 0011)
+export function KickMenu({ kickId, author, isMine, onDelete }: KickMenuProps) {
   const t = useTranslations('kick.actions')
+  const ts = useTranslations('safety')
+  const safety = useSafetyActions()
+  const openReport = useReportStore((state) => state.open)
+  const run = useNotifyErrors()
+
   return (
-    <Menu as="div" className="relative ml-auto">
-      <MenuButton aria-label={t('more')} className="-mr-2 -mt-1 flex h-9 w-9 items-center justify-center rounded-full text-muted hover:bg-raised hover:text-accent">
-        <DotsIcon size={18} />
-      </MenuButton>
-      <MenuItems anchor="bottom end" className="z-50 w-56 rounded-2xl border border-line bg-ink p-1 shadow-[0_0_15px_rgba(255,255,255,0.15)] focus:outline-none">
-        <MenuItem>
-          <button type="button" onClick={onDelete} className="w-full rounded-xl px-4 py-3 text-left font-bold text-live-text data-[focus]:bg-raised">
-            {t('delete')}
-          </button>
-        </MenuItem>
-      </MenuItems>
-    </Menu>
+    <MoreMenu className="-mr-2 -mt-1 ml-auto">
+      {isMine ? (
+        <MenuAction label={t('delete')} onClick={onDelete} danger />
+      ) : (
+        <>
+          <MenuAction label={ts('mute', { username: author.username })} onClick={() => run(safety.mute(author.id))} />
+          <MenuAction label={ts('block', { username: author.username })} onClick={() => run(safety.block(author.id))} danger />
+          <MenuAction label={ts('reportKick')} onClick={() => openReport({ kick_id: kickId }, author)} />
+        </>
+      )}
+    </MoreMenu>
   )
 }

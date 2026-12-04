@@ -2,6 +2,7 @@
 
 import { CombinedGraphQLErrors } from '@apollo/client/errors'
 import { useTranslations } from 'next-intl'
+import { ApiError } from '@/lib/api/ApiError'
 import { AppError, ErrorKey } from '@/lib/errors/AppError'
 
 interface Described {
@@ -10,13 +11,20 @@ interface Described {
   message: string
 }
 
+// A rate limit says how long to wait; the message shows it in minutes
+const paramsFrom = (details: unknown): Record<string, number> => {
+  const seconds = (details as { retry_after_seconds?: unknown } | undefined)?.retry_after_seconds
+  return typeof seconds === 'number' ? { minutes: Math.max(1, Math.ceil(seconds / 60)) } : {}
+}
+
 // REST failures arrive as AppError; GraphQL failures as Apollo's CombinedGraphQLErrors with the code in extensions
 const describe = (error: unknown): Described | null => {
+  if (error instanceof ApiError) return { code: error.code, params: { ...error.params, ...paramsFrom(error.details) }, message: error.message }
   if (error instanceof AppError) return { code: error.code, params: error.params, message: error.message }
   if (CombinedGraphQLErrors.is(error) && error.errors.length) {
     const first = error.errors[0]
     const code = typeof first.extensions?.code === 'string' ? first.extensions.code : ''
-    return { code, params: {}, message: first.message }
+    return { code, params: paramsFrom(first.extensions?.details), message: first.message }
   }
   return null
 }

@@ -3,6 +3,7 @@
 import { use, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { EditProfileDialog } from '@/components/profile/EditProfileDialog'
+import { BlockedProfile } from '@/components/safety/BlockedProfile'
 import { ProfileBanner } from '@/components/profile/ProfileBanner'
 import { ProfileHeader } from '@/components/profile/ProfileHeader'
 import { ProfileTabContent } from '@/components/profile/ProfileTabContent'
@@ -43,8 +44,14 @@ export default function ProfilePage({ params }: { params: Promise<{ username: st
     <AppShell>
       <ProfileBanner coverUrl={profile.cover_url} />
       <ProfileHeader profile={profile} onEdit={() => setEditing(true)} />
-      <ProfileTabs value={tab} onChange={setTab} />
-      <ProfileTabContent key={tab} userId={profile.id} tab={tab} />
+      {profile.blocked_by_viewer ? (
+        <BlockedProfile profile={profile} />
+      ) : (
+        <>
+          <ProfileTabs value={tab} onChange={setTab} />
+          <ProfileTabContent key={tab} userId={profile.id} tab={tab} />
+        </>
+      )}
       {editing && <EditProfileDialog profile={profile} open onClose={() => setEditing(false)} />}
     </AppShell>
   )

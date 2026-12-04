@@ -1,0 +1,31 @@
+{
+  "mute": "Mute @{username}",
+  "unmute": "Unmute @{username}",
+  "block": "Block @{username}",
+  "unblock": "Unblock @{username}",
+  "reportKick": "Report this kick",
+  "reportPerson": "Report @{username}",
+  "more": "More options",
+  "blockedTitle": "You blocked @{username}",
+  "blockedBody": "You won't see their kicks, and they can't see yours or follow you.",
+  "report": {
+    "title": "Report",
+    "question": "What's wrong with it?",
+    "reasons": {
+      "SPAM": "Spam",
+      "ABUSE": "Abuse or harassment",
+      "HATE": "Hate",
+      "MISINFORMATION": "False information",
+      "OTHER": "Something else"
+    },
+    "details": "Tell us more (optional)",
+    "send": "Send report",
+    "sending": "Sending...",
+    "close": "Close",
+    "thanks": "Thanks for telling us",
+    "thanksBody": "We'll review it. You can also stop seeing @{username}:",
+    "done": "Done",
+    "blocked": "Blocked",
+    "muted": "Muted"
+  }
+}

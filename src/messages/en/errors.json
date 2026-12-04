@@ -10,7 +10,7 @@
   "RESOURCE_NOT_FOUND": "We couldn't find what you were looking for.",
   "RESOURCE_ALREADY_EXISTS": "That already exists.",
   "RELATED_RESOURCE_MISSING": "Something this depends on doesn't exist.",
-  "RATE_LIMITED": "Too many requests. Slow down and try again shortly.",
+  "RATE_LIMITED": "You're going a bit fast. Try again in {minutes, plural, one {# minute} other {# minutes}}.",
   "AUTH_INVALID_CREDENTIALS": "Invalid email or password.",
   "AUTH_TOKEN_MISSING": "Please sign in to continue.",
   "AUTH_TOKEN_INVALID": "Your session is not valid. Please sign in again.",
@@ -30,5 +30,9 @@
   "MATCH_SCORE_MISSING": "This match has no final score yet.",
   "PREDICTION_LOCKED": "Predictions for this match closed at kick-off.",
   "PREDICTION_ALREADY_MADE": "You've already predicted this match.",
-  "KICK_OWN_HOT_TAKE": "Only other people can call your kick a hot take."
+  "KICK_OWN_HOT_TAKE": "Only other people can call your kick a hot take.",
+  "ACCOUNT_SUSPENDED": "This account is suspended.",
+  "REPORT_SELF": "You can't report yourself or your own kick.",
+  "SOCIAL_CANNOT_BLOCK_SELF": "You can't block yourself.",
+  "SOCIAL_CANNOT_MUTE_SELF": "You can't mute yourself."
 }

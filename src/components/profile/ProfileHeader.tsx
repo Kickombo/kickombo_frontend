@@ -8,6 +8,7 @@ import type { Profile } from '@/types/profile'
 import { ClubChip } from './ClubChip'
 import { FollowButton } from './FollowButton'
 import { StatTiles } from './StatTiles'
+import { ProfileMenu } from '@/components/safety/ProfileMenu'
 
 // Everything above the tabs on the concept's profile board
 export function ProfileHeader({ profile, onEdit }: { profile: Profile; onEdit: () => void }) {
@@ -27,7 +28,13 @@ export function ProfileHeader({ profile, onEdit }: { profile: Profile; onEdit: (
             {t('editProfile')}
           </button>
         ) : (
-          profile.followed_by_viewer !== null && <FollowButton userId={profile.id} following={profile.followed_by_viewer} />
+          <div className="flex items-center gap-2">
+            <ProfileMenu profile={profile} />
+            {/* Nothing to follow while you've blocked them; Unblock sits below */}
+            {!profile.blocked_by_viewer && profile.followed_by_viewer !== null && (
+              <FollowButton userId={profile.id} following={profile.followed_by_viewer} />
+            )}
+          </div>
         )}
       </div>
 

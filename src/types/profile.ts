@@ -19,6 +19,8 @@ export interface Profile {
   followers_count: number
   following_count: number
   followed_by_viewer: boolean | null
+  blocked_by_viewer: boolean | null
+  muted_by_viewer: boolean | null
   is_me: boolean
   prediction_stats: {
     credibility_score: number

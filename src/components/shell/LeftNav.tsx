@@ -10,6 +10,7 @@ import { useComposerStore } from '@/stores/composerStore'
 import { AccountMenu } from './AccountMenu'
 import { NAV_ITEMS, navHref } from './navItems'
 import { SoonTag } from './SoonTag'
+import { UnreadBadge } from '@/components/notifications/UnreadBadge'
 
 // Web left column: wordmark, navigation, the Kick button and the signed-in account
 export function LeftNav() {
@@ -30,7 +31,10 @@ export function LeftNav() {
         const active = href !== null && pathname.startsWith(href)
         const body = (
           <>
-            <Icon name={item.icon} size={27} strokeWidth={active ? 2.4 : 1.8} />
+            <span className="relative flex">
+              <Icon name={item.icon} size={27} strokeWidth={active ? 2.4 : 1.8} />
+              {item.key === 'notifications' && <UnreadBadge variant="count" />}
+            </span>
             <span className={`hidden text-xl xl:inline ${active ? 'font-extrabold' : ''}`}>{t(`nav.${item.key}`)}</span>
           </>
         )

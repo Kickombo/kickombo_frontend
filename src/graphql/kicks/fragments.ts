@@ -32,6 +32,7 @@ export const KICK_CARD = gql`
     counts { replies rekicks quotes reactions }
     reactions { like agree disagree hot_take }
     heat
+    view_count
     prediction { id outcome confidence match { ...MatchCard } }
     board { formation caption team_color team { id name short_code primary_color logo_url } slots { index role x y label shirt_number } }
     viewer { reaction rekicked }
