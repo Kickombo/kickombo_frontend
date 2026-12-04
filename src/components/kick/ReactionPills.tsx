@@ -13,11 +13,13 @@ const PILLS: { type: Exclude<ReactionType, 'LIKE'>; icon: IconName; colour: stri
 
 interface ReactionPillsProps {
   kick: Kick
+  // The community decides hot takes: authors can't hot-take their own kick
+  isAuthor: boolean
   onToggle: (type: ReactionType) => void
 }
 
 // Agree / Disagree / Hot take, as in the concept's hot-take kick; yours has an accent border
-export function ReactionPills({ kick, onToggle }: ReactionPillsProps) {
+export function ReactionPills({ kick, isAuthor, onToggle }: ReactionPillsProps) {
   const t = useTranslations('kick.reactions')
   const format = useFormatter()
 
@@ -25,14 +27,16 @@ export function ReactionPills({ kick, onToggle }: ReactionPillsProps) {
     <div className="mt-3 flex flex-wrap gap-2">
       {PILLS.map((pill) => {
         const mine = kick.viewer?.reaction === pill.type
+        const ownHotTake = isAuthor && pill.type === 'HOT_TAKE'
         return (
           <button
             key={pill.type}
             type="button"
             aria-pressed={mine}
-            disabled={!kick.viewer}
+            disabled={!kick.viewer || ownHotTake}
+            title={ownHotTake ? t('ownHotTake') : undefined}
             onClick={() => onToggle(pill.type)}
-            className={`inline-flex h-[34px] items-center gap-1.5 rounded-full border px-3.5 text-sm text-fg hover:bg-raised ${mine ? 'border-accent' : 'border-line'}`}
+            className={`inline-flex h-[34px] items-center gap-1.5 rounded-full border px-3.5 text-sm text-fg hover:bg-raised disabled:opacity-50 disabled:hover:bg-transparent ${mine ? 'border-accent' : 'border-line'}`}
           >
             <span className={pill.colour}>
               <Icon name={pill.icon} size={16} strokeWidth={2} />

@@ -7,12 +7,14 @@ import { Icon } from '@/components/icons/Icon'
 import { Avatar } from '@/components/ui/Avatar'
 import { useKickActions } from '@/hooks/useKickActions'
 import { useAuthStore } from '@/stores/authStore'
+import { useComposerStore } from '@/stores/composerStore'
 import type { Kick, UserSummary } from '@/types/kick'
 import { KickActions } from './KickActions'
 import { KickHeader } from './KickHeader'
 import { KickMediaGrid } from './KickMediaGrid'
 import { KickMenu } from './KickMenu'
 import { KickText } from './KickText'
+import { PredictionCard } from '@/components/prediction/PredictionCard'
 import { QuotedKick } from './QuotedKick'
 import { ReactionPills } from './ReactionPills'
 
@@ -31,6 +33,7 @@ export function KickCard({ kick, rekickedBy, focused = false, inThread = false }
   const router = useRouter()
   const viewerId = useAuthStore((state) => state.user?.id)
   const actions = useKickActions(kick)
+  const openComposer = useComposerStore((state) => state.open)
 
   if (kick.deleted || !kick.author) {
     return <article className="border-b border-line px-4 py-4 text-muted">{t('deleted')}</article>
@@ -53,7 +56,7 @@ export function KickCard({ kick, rekickedBy, focused = false, inThread = false }
           </div>
         )}
         <div className="flex items-start">
-          <KickHeader author={kick.author} createdAt={kick.created_at} type={kick.type} />
+          <KickHeader author={kick.author} createdAt={kick.created_at} type={kick.type} heat={kick.heat} />
           {viewerId === kick.author.id && <KickMenu onDelete={() => void actions.remove()} />}
         </div>
         {kick.reply_to_id && !focused && !inThread && (
@@ -67,9 +70,15 @@ export function KickCard({ kick, rekickedBy, focused = false, inThread = false }
           </div>
         )}
         <KickMediaGrid media={kick.media} />
+        <PredictionCard kick={kick} />
         {kick.quoted_kick && <QuotedKick kick={kick.quoted_kick} />}
-        <ReactionPills kick={kick} onToggle={(type) => void actions.toggleReaction(type)} />
-        <KickActions kick={kick} onLike={() => void actions.toggleReaction('LIKE')} onRekick={() => void actions.toggleRekick()} />
+        <ReactionPills kick={kick} isAuthor={viewerId === kick.author.id} onToggle={(type) => void actions.toggleReaction(type)} />
+        <KickActions
+          kick={kick}
+          onLike={() => void actions.toggleReaction('LIKE')}
+          onRekick={() => void actions.toggleRekick()}
+          onQuote={() => openComposer(kick)}
+        />
       </div>
     </article>
   )

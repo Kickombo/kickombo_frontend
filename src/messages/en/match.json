@@ -1,0 +1,49 @@
+{
+  "title": "Match Hub",
+  "context": "{competition} · {round}",
+  "live": "LIVE · {minute}'",
+  "liveBadge": "LIVE",
+  "halfTime": "HT",
+  "fullTime": "FT",
+  "postponed": "Postponed",
+  "cancelled": "Cancelled",
+  "minute": "{minute}'",
+  "versus": "–",
+  "scorer": "{player} {minute}'",
+  "penalty": "(pen)",
+  "ownGoal": "(og)",
+  "tabs": {
+    "thread": "Thread",
+    "stats": "Stats",
+    "lineups": "Lineups",
+    "h2h": "H2H"
+  },
+  "split": {
+    "title": "Fans predict the final result",
+    "votes": "{count, plural, one {# vote} other {# votes}}",
+    "draw": "X {percent}%",
+    "side": "{team} {percent}%",
+    "empty": "No predictions yet."
+  },
+  "thread": {
+    "empty": "No kicks on this match yet. Start the thread.",
+    "placeholder": "Kick into the live thread…",
+    "label": "Kick into the live thread",
+    "send": "Send"
+  },
+  "notFound": "This match doesn't exist.",
+  "liveNow": "Live now",
+  "liveCount": "{count} LIVE",
+  "openHub": "Open Match Hub",
+  "list": {
+    "title": "Matches",
+    "LIVE": "Live",
+    "UPCOMING": "Upcoming",
+    "COMPLETED": "Results",
+    "empty": {
+      "LIVE": "No matches are live right now.",
+      "UPCOMING": "No upcoming matches yet.",
+      "COMPLETED": "No results yet."
+    }
+  }
+}

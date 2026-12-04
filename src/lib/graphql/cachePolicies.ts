@@ -14,6 +14,9 @@ export const typePolicies: TypePolicies = {
     fields: {
       feed: { keyArgs: ['kind'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
       userKicks: { keyArgs: ['user_id'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
+      matchThread: { keyArgs: ['match_id'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
+      leaderboard: { keyArgs: ['period'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
+      matches: { keyArgs: ['status', 'competition_id', 'team_id'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
       thread: {
         keyArgs: ['id'],
         merge: (existing, incoming, { args }) =>
@@ -24,6 +27,9 @@ export const typePolicies: TypePolicies = {
   // Kicks are cached once by id: a reaction anywhere updates every place the kick shows
   Kick: { keyFields: ['id'] },
   UserSummary: { keyFields: ['id'] },
+  // A live update for a match replaces its cached copy everywhere it shows (score strip, rail, Match Hub)
+  Match: { keyFields: ['id'] },
+  MatchEvent: { keyFields: ['id'] },
   // Nested objects without ids: take the newest whole
   KickCounts: { merge: true },
   ReactionCounts: { merge: true },

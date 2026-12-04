@@ -1,9 +1,11 @@
 // Mirrors backend/docs/frontend_guide/0005_kicks_media_and_feeds.md
 import type { Verification } from './membership'
+import type { Match } from './match'
 
 export type KickType = 'STANDARD' | 'PREDICTION' | 'ANALYSIS'
 export type ReactionType = 'LIKE' | 'AGREE' | 'DISAGREE' | 'HOT_TAKE'
 export type FeedKind = 'FOR_YOU' | 'FOLLOWING' | 'LIVE'
+export type Outcome = 'HOME_WIN' | 'DRAW' | 'AWAY_WIN'
 
 export interface UserSummary {
   __typename?: 'UserSummary'
@@ -15,6 +17,7 @@ export interface UserSummary {
   is_verified: boolean
   is_premium: boolean
   credibility_score: number
+  predictions_settled: number
 }
 
 export interface KickMedia {
@@ -45,6 +48,10 @@ export interface Kick extends QuotedKick {
   quoted_kick: QuotedKick | null
   counts: { replies: number; rekicks: number; quotes: number; reactions: number }
   reactions: { like: number; agree: number; disagree: number; hot_take: number }
+  // Decided by the community: 0 none, 1 Hot take, 2 Heating up, 3 On fire
+  heat: number
+  // Set on PREDICTION kicks: the author's pick and its match
+  prediction: { id: string; outcome: Outcome; confidence: number; match: Match } | null
   viewer: { reaction: ReactionType | null; rekicked: boolean } | null
 }
 

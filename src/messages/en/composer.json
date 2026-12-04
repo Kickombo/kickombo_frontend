@@ -23,5 +23,7 @@
   "uploading": "Uploading...",
   "uploadFailed": "Upload failed",
   "removeFile": "Remove this file",
-  "close": "Close"
+  "close": "Close",
+  "quotePlaceholder": "Add your take",
+  "removeQuote": "Remove the quoted kick"
 }
