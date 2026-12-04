@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { UserBadges } from '@/components/badges/UserBadges'
 import { LoadMore } from '@/components/feed/LoadMore'
@@ -31,7 +32,8 @@ function Board({ period, myId }: { period: LeaderboardPeriod; myId: string }) {
       {!board.loading && !board.entries.length && <p className="px-8 py-10 text-center text-muted">{t('empty')}</p>}
       <ol>
         {board.entries.map((entry) => (
-          <li key={entry.user.id} className={`flex items-center gap-3 border-b border-line px-4 py-3 ${entry.user.id === myId ? 'bg-accent/5' : ''}`}>
+          <li key={entry.user.id}>
+            <Link href={`/u/${entry.user.username}`} className={`flex items-center gap-3 border-b border-line px-4 py-3 text-fg hover:text-fg ${entry.user.id === myId ? 'bg-accent/5' : 'hover:bg-[#080808]'}`}>
             <span className="w-8 text-right font-display text-xl font-bold text-muted">{entry.rank}</span>
             <Avatar id={entry.user.id} name={entry.user.display_name} url={entry.user.avatar_url} size={40} />
             <div className="min-w-0 flex-1">
@@ -42,6 +44,7 @@ function Board({ period, myId }: { period: LeaderboardPeriod; myId: string }) {
               <div className="text-[13px] text-muted">{t('record', { correct: entry.correct, settled: entry.settled })}</div>
             </div>
             <span className="font-display text-xl font-extrabold text-accent">{t('points', { points: entry.points })}</span>
+            </Link>
           </li>
         ))}
       </ol>

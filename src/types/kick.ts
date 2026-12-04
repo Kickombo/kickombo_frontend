@@ -1,4 +1,5 @@
 // Mirrors backend/docs/frontend_guide/0005_kicks_media_and_feeds.md
+import type { Board } from './board'
 import type { Verification } from './membership'
 import type { Match } from './match'
 
@@ -52,6 +53,8 @@ export interface Kick extends QuotedKick {
   heat: number
   // Set on PREDICTION kicks: the author's pick and its match
   prediction: { id: string; outcome: Outcome; confidence: number; match: Match } | null
+  // Set on ANALYSIS kicks: the formation board
+  board: Board | null
   viewer: { reaction: ReactionType | null; rekicked: boolean } | null
 }
 

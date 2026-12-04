@@ -1,0 +1,20 @@
+{
+  "label": "Formation board",
+  "title": "Formation board",
+  "close": "Close",
+  "post": "Kick",
+  "posting": "Posting...",
+  "shape": "Shape",
+  "shapeOption": "Use {formation}",
+  "pitchHelp": "Drag players to move them. Tap one to name it.",
+  "player": "Player {role}",
+  "playerName": "Name",
+  "shirtNumber": "Number",
+  "duplicateNumber": "Another player already wears {number}.",
+  "team": "Team (optional)",
+  "caption": "Caption on the pitch (optional)",
+  "captionPlaceholder": "In possession · 2-3-5",
+  "take": "Your take (optional)",
+  "takePlaceholder": "What's the idea?",
+  "loading": "Loading shapes..."
+}

@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { UserBadges } from '@/components/badges/UserBadges'
 import type { KickType, UserSummary } from '@/types/kick'
@@ -11,17 +12,25 @@ interface KickHeaderProps {
   createdAt: string
   type: KickType
   heat?: number
+  /** False inside a quoted kick, which is already one link (a link can't hold another) */
+  linkName?: boolean
 }
 
 // Name, badges, @handle · time, and the ANALYSIS / PREDICTION label
-export function KickHeader({ author, createdAt, type, heat = 0 }: KickHeaderProps) {
+export function KickHeader({ author, createdAt, type, heat = 0, linkName = true }: KickHeaderProps) {
   const t = useTranslations('kick')
   const tp = useTranslations('prediction')
   const label = LABEL[type]
 
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-1">
-      <span className="truncate font-bold">{author.display_name}</span>
+      {linkName ? (
+        <Link href={`/u/${author.username}`} className="truncate font-bold text-fg hover:text-fg hover:underline">
+          {author.display_name}
+        </Link>
+      ) : (
+        <span className="truncate font-bold">{author.display_name}</span>
+      )}
       <UserBadges user={author} />
       <span className="truncate text-muted">
         {t('handle', { username: author.username })} · <RelativeTime iso={createdAt} />

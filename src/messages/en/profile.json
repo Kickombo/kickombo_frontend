@@ -1,0 +1,70 @@
+{
+  "handle": "@{username}",
+  "notFound": "This account doesn't exist.",
+  "back": "Back",
+  "editProfile": "Edit profile",
+  "follow": "Follow",
+  "following": "Following",
+  "unfollow": "Unfollow",
+  "joined": "Joined {date}",
+  "followingCount": "{count, plural, other {<b>#</b> Following}}",
+  "followersCount": "{count, plural, one {<b>#</b> Follower} other {<b>#</b> Followers}}",
+  "addClub": "+ Add",
+  "tiles": {
+    "credibility": "Credibility",
+    "accuracy": "Accuracy",
+    "leaderboard": "Leaderboard",
+    "new": "New",
+    "none": "—",
+    "percent": "{value}%",
+    "rank": "#{rank}"
+  },
+  "tabs": {
+    "KICKS": "Kicks",
+    "ANALYSIS": "Analysis",
+    "PREDICTIONS": "Predictions",
+    "MEDIA": "Media"
+  },
+  "empty": {
+    "KICKS": "No kicks yet.",
+    "ANALYSIS": "No analysis yet.",
+    "PREDICTIONS": "No predictions yet.",
+    "MEDIA": "No photos or videos yet."
+  },
+  "prediction": {
+    "versus": "{home} vs {away}",
+    "picked": "Picked {pick}",
+    "draw": "Draw",
+    "live": "live {home}–{away}",
+    "finished": "finished {home}–{away}",
+    "upcoming": "kicks off {when}",
+    "liveBadge": "LIVE",
+    "points": "{points, number, :: sign-always}",
+    "won": "Correct",
+    "lost": "Wrong",
+    "open": "Open"
+  },
+  "lists": {
+    "followers": "Followers",
+    "following": "Following",
+    "emptyFollowers": "No followers yet.",
+    "emptyFollowing": "Not following anyone yet."
+  },
+  "edit": {
+    "title": "Edit profile",
+    "save": "Save",
+    "saving": "Saving...",
+    "close": "Close",
+    "displayName": "Name",
+    "bio": "Bio",
+    "location": "Location",
+    "website": "Website",
+    "changeAvatar": "Change profile photo",
+    "changeCover": "Change banner",
+    "uploading": "Uploading...",
+    "clubs": "Favourite clubs",
+    "searchClubs": "Search clubs",
+    "removeClub": "Remove {club}",
+    "addClub": "Add {club}"
+  }
+}

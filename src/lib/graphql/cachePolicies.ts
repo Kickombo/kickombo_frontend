@@ -13,7 +13,10 @@ export const typePolicies: TypePolicies = {
   Query: {
     fields: {
       feed: { keyArgs: ['kind'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
-      userKicks: { keyArgs: ['user_id'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
+      userKicks: { keyArgs: ['user_id', 'tab'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
+      userPredictions: { keyArgs: ['user_id'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
+      followers: { keyArgs: ['user_id'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
+      following: { keyArgs: ['user_id'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
       matchThread: { keyArgs: ['match_id'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
       leaderboard: { keyArgs: ['period'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
       matches: { keyArgs: ['status', 'competition_id', 'team_id'], merge: (existing, incoming, { args }) => appendPages(existing, incoming, args?.after) },
@@ -29,6 +32,9 @@ export const typePolicies: TypePolicies = {
   UserSummary: { keyFields: ['id'] },
   // A live update for a match replaces its cached copy everywhere it shows (score strip, rail, Match Hub)
   Match: { keyFields: ['id'] },
+  // An edit returns the whole profile, which replaces the cached one everywhere it shows
+  Profile: { keyFields: ['id'] },
+  Team: { keyFields: ['id'] },
   MatchEvent: { keyFields: ['id'] },
   // Nested objects without ids: take the newest whole
   KickCounts: { merge: true },

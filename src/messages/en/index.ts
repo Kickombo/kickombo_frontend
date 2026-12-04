@@ -8,11 +8,13 @@ import home from './home.json'
 import kick from './kick.json'
 import match from './match.json'
 import metadata from './metadata.json'
+import board from './board.json'
 import prediction from './prediction.json'
+import profile from './profile.json'
 import shell from './shell.json'
 import thread from './thread.json'
 
 // The source catalogue: every other locale must provide the same keys
-const en = { common, metadata, home, auth, badges, errors, shell, feed, kick, composer, thread, match, prediction }
+const en = { common, metadata, home, auth, badges, errors, shell, feed, kick, composer, thread, match, prediction, profile, board }
 
 export default en

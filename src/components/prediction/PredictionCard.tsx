@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useFormatter, useTranslations } from 'next-intl'
+import { useFormatter, useNow, useTranslations } from 'next-intl'
 import { TeamBadge } from '@/components/match/TeamBadge'
 import type { Kick } from '@/types/kick'
 import { OUTCOMES, isOpen, shareOf } from './outcomeLabel'
@@ -10,6 +10,8 @@ import { OUTCOMES, isOpen, shareOf } from './outcomeLabel'
 export function PredictionCard({ kick }: { kick: Kick }) {
   const t = useTranslations('prediction')
   const format = useFormatter()
+  // Ticks each minute so "closes in" stays current, and gives relativeTime its reference time
+  const now = useNow({ updateInterval: 60_000 })
   const prediction = kick.prediction
   if (!prediction || !kick.author) return null
   const match = prediction.match
@@ -24,7 +26,7 @@ export function PredictionCard({ kick }: { kick: Kick }) {
         <span className="truncate">{[match.competition.short_name ?? match.competition.name, match.round].filter(Boolean).join(' · ')}</span>
         <span className="shrink-0">
           {format.dateTime(new Date(match.start_time), { weekday: 'short', hour: '2-digit', minute: '2-digit' })}
-          {open && ` · ${t('closesIn', { time: format.relativeTime(new Date(match.start_time)) })}`}
+          {open && ` · ${t('closesIn', { time: format.relativeTime(new Date(match.start_time), now) })}`}
         </span>
       </div>
       <div className="mb-3.5 flex items-center justify-between">
