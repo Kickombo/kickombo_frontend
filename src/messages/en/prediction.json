@@ -1,0 +1,47 @@
+{
+  "outcomes": {
+    "HOME_WIN": "{team} win",
+    "DRAW": "Draw",
+    "AWAY_WIN": "{team} win"
+  },
+  "short": {
+    "HOME_WIN": "Home",
+    "DRAW": "Draw",
+    "AWAY_WIN": "Away"
+  },
+  "percent": "{percent}%",
+  "versus": "VS",
+  "authorsPick": "{name}'s pick",
+  "yourPick": "Your pick",
+  "count": "{count, plural, one {# prediction} other {# predictions}}",
+  "confidence": "{name}'s confidence {percent}%",
+  "makePick": "Make your pick",
+  "closesIn": "closes {time}",
+  "closed": "Predictions closed",
+  "kickoff": "{when}",
+  "share": "Share your pick as a kick",
+  "shared": "Shared",
+  "withdraw": "Take it back",
+  "pickPrompt": "Who wins?",
+  "credibility": "Credibility",
+  "newPredictor": "New",
+  "climb": {
+    "title": "Predict & climb",
+    "body": "Call results before kick-off. Every correct call raises your credibility score and your spot on the leaderboard.",
+    "yourCredibility": "Your credibility",
+    "standing": "#{rank} this week · {correct} of {settled} correct",
+    "unranked": "Not ranked this week yet",
+    "seeLeaderboard": "See leaderboard"
+  },
+  "board": {
+    "title": "Leaderboard",
+    "WEEK": "This week",
+    "SEASON": "Season",
+    "points": "{points} pts",
+    "record": "{correct} of {settled} correct",
+    "you": "You",
+    "unranked": "You're not ranked yet. Predict a match, and confirm your email to appear.",
+    "empty": "No one is ranked yet.",
+    "standing": "You · #{rank} · {points} pts · {correct} of {settled} correct"
+  }
+}

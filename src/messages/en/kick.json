@@ -1,0 +1,49 @@
+{
+  "time": {
+    "now": "now",
+    "minutes": "{count}m",
+    "hours": "{count}h",
+    "days": "{count}d"
+  },
+  "handle": "@{username}",
+  "rekickedBy": "{name} Rekicked",
+  "types": {
+    "ANALYSIS": "ANALYSIS",
+    "PREDICTION": "PREDICTION"
+  },
+  "deleted": "This kick was deleted.",
+  "replyingTo": "Replying to a kick",
+  "actions": {
+    "reply": "Reply, {count} replies",
+    "rekick": "Rekick, {count} rekicks",
+    "undoRekick": "Undo rekick, {count} rekicks",
+    "like": "Like, {count} likes",
+    "unlike": "Remove like, {count} likes",
+    "share": "Copy link to this kick",
+    "copied": "Link copied",
+    "more": "More options",
+    "delete": "Delete kick",
+    "quote": "Quote",
+    "rekickMenu": "Rekick or quote, {count} rekicks",
+    "shared": "Shared",
+    "ownHotTake": "Only other people can call your kick a hot take",
+    "rekickItem": "Rekick",
+    "undoRekickItem": "Undo rekick",
+    "views": "{count, plural, one {# view} other {# views}}"
+  },
+  "reactions": {
+    "AGREE": "Agree",
+    "DISAGREE": "Disagree",
+    "HOT_TAKE": "Hot take",
+    "ownHotTake": "Only other people can call your kick a hot take"
+  },
+  "media": {
+    "image": "Photo {index} of {count}",
+    "video": "Video"
+  },
+  "heat": {
+    "1": "HOT TAKE",
+    "2": "HEATING UP",
+    "3": "ON FIRE"
+  }
+}

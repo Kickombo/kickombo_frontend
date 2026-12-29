@@ -6,9 +6,9 @@ Read [CLAUDE.md](CLAUDE.md) and [docs/rules/](docs/rules) before contributing. H
 
 ## First time
 
-1. **Check the build configs before the first build.** `postcss.config.mjs`, `tailwind.config.ts` and `next.config.ts` run as code on every `npm run dev` and `npm run build`, and this repo once carried a hidden payload in one of them (see [docs/discovery/0003](docs/discovery/0003_security_incident_postcss_payload.md)). This command must print nothing:
+1. **Check the build configs before the first build.** `postcss.config.mjs` and `next.config.ts` run as code on every `npm run dev` and `npm run build`, and this repo once carried a hidden payload in one of them (see [docs/discovery/0003](docs/discovery/0003_security_incident_postcss_payload.md)). This command must print nothing:
    ```bash
-   awk 'length($0) > 400 { print FILENAME ": line " FNR " is suspiciously long" }' postcss.config.mjs tailwind.config.ts next.config.ts
+   awk 'length($0) > 400 { print FILENAME ": line " FNR " is suspiciously long" }' postcss.config.mjs next.config.ts
    ```
 2. `npm install`
 3. `cp .env.example .env.local`. The defaults point at a backend on `http://localhost:5500`.
@@ -46,7 +46,7 @@ npm run typecheck && npm run lint && npm run build
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `NEXT_PUBLIC_API_URL` | `http://localhost:5500` | Backend base URL (REST under `/api`, GraphQL at `/api/graphql`) |
-| `NEXT_PUBLIC_WS_URL` | API URL with `ws://` + `/api/graphql` | GraphQL subscriptions (WebSocket) |
+| `API_URL` | `http://localhost:5500` | Backend base URL (REST under `/api`, GraphQL at `/api/graphql`) |
+| `WS_URL` | API URL with `ws://` + `/api/graphql` | GraphQL subscriptions (WebSocket) |
 
 Both are shipped to the browser, so never put secrets in them.

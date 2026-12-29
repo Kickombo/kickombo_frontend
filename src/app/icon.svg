@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Kickombo's mark: the volley player on accent green (Possible, 2026-11-30) -->
+  <rect width="64" height="64" rx="19" fill="#2EE07F"/>
+  <g transform="translate(10 10) scale(1.85)" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="1.2" opacity=".65" d="M2.6 17.6C5.4 11.4 11 8.6 16.8 9.1"/>
+    <path stroke-width="1.2" opacity=".65" d="M4.6 19.4C7.4 14.6 11.6 12.4 15.4 12.2"/>
+    <circle cx="8.5" cy="4" r="2.1" fill="#000" stroke="none"/>
+    <path d="M9 7L7.6 12.5"/>
+    <path d="M8.8 8L5.2 9.2 3 7.8M8.8 8l2.8 1.6"/>
+    <path d="M7.6 12.5l-1 4.1-2.4 4"/>
+    <path d="M7.6 12.5l4.6.3 4.4-2.2"/>
+    <circle cx="19.6" cy="9" r="1.9" fill="#000" stroke="none"/>
+  </g>
+</svg>

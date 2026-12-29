@@ -1,0 +1,29 @@
+{
+  "title": "Notifications",
+  "tabs": { "ALL": "All", "MENTIONS": "Mentions" },
+  "empty": {
+    "ALL": "Nothing yet. Follows, replies, reactions and your prediction results show up here.",
+    "MENTIONS": "When someone mentions you or replies, it shows up here."
+  },
+  "unreadBadge": "{count, plural, one {# unread notification} other {# unread notifications}}",
+  "overflow": "20+",
+  "new": "New",
+  "FOLLOW": "<b>{name}</b> followed you",
+  "REKICK": "<b>{name}</b> rekicked your kick",
+  "QUOTE": "<b>{name}</b> quoted your kick",
+  "REPLY": "<b>{name}</b> replied",
+  "MENTION": "<b>{name}</b> mentioned you",
+  "reaction": {
+    "LIKE": "<b>{name}</b> liked your kick",
+    "AGREE": "<b>{name}</b> agreed with your kick",
+    "DISAGREE": "<b>{name}</b> disagreed with your kick",
+    "HOT_TAKE": "<b>{name}</b> called your kick a hot take"
+  },
+  "settled": {
+    "right": "Your pick on <b>{match}</b> was right",
+    "wrong": "Your pick on <b>{match}</b> missed",
+    "done": "Your pick on <b>{match}</b> was settled",
+    "points": "{points, number, :: sign-always} pts"
+  },
+  "versus": "{home} vs {away}"
+}
