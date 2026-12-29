@@ -46,7 +46,7 @@ npm run typecheck && npm run lint && npm run build
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `NEXT_PUBLIC_API_URL` | `http://localhost:5500` | Backend base URL (REST under `/api`, GraphQL at `/api/graphql`) |
-| `NEXT_PUBLIC_WS_URL` | API URL with `ws://` + `/api/graphql` | GraphQL subscriptions (WebSocket) |
+| `API_URL` | `http://localhost:5500` | Backend base URL (REST under `/api`, GraphQL at `/api/graphql`) |
+| `WS_URL` | API URL with `ws://` + `/api/graphql` | GraphQL subscriptions (WebSocket) |
 
 Both are shipped to the browser, so never put secrets in them.

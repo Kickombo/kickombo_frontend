@@ -11,7 +11,7 @@ export { ApiError } from './ApiError'
 export type { AuthSession, AuthTokens, RegisterInput } from './AuthApi'
 export type { ReportReason, ReportTarget } from './ReportApi'
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5500'
+const API_URL = process.env.API_URL || 'http://localhost:5500'
 
 // Auth calls use the stored token as is: refreshing from inside a refresh would loop
 const authClient = new ApiClient(API_URL, {
